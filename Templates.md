@@ -31,7 +31,7 @@ Normal templates offer great flexibility, as they can contain almost **any** Jav
 
 A normal template is similar to the `eval` function, with some differences:
 
-- unlike `eval`, it does not allow the script to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
+- unlike `eval`, it does not allow the block of code to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
 
 - the block of code can access the [global scope](https://nodejs.org/api/globals.html). Function and `var` declarations in the code will be added to the [global](https://nodejs.org/api/globals.html#globals_global) object. Variable declarations made using `let` and `const` will be visible globally, but will not be added to the [global](https://nodejs.org/api/globals.html#globals_global) object
 
@@ -82,3 +82,67 @@ The body will be rendered for each element of the array. During each iteration, 
 - just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
 
 - if a template starts with `end@` but also contains other non-whitespace characters(e.g. `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker
+
+# Component Template
+
+Renders the contents of another file, with optional context and content.
+
+## Syntax
+
+```js
+[|% comp_path |]
+content
+[|/|]
+```
+
+```js
+[|% comp_path /|]
+```
+
+```js
+[|% comp_path : context |]
+content
+[|/|]
+```
+
+```js
+[|% comp_path : context /|]
+```
+
+There are 2 types of component templates:
+
+- **regular**: has content, and must be closed with `[|/|]`
+
+- **self-closed**: doesn't have content
+
+A component template contains:
+
+- **path**: the path to the component
+
+- **context** _(optional)_: the context object with which to render the component (`undefined` by default)
+
+- **content** _(optional)_: the content with which to render the component
+
+The context is a block of JavaScript code. The code will be executed, and the result will be assigned to the `context` variable. Think of it like this:
+
+```js
+var backup = context;
+context = block_of_code;
+
+// ... after the component was rendered
+context = backup;
+```
+
+The content of a component can be accessed with a normal template, by using the `content` keyword.
+
+```js
+[| content |]
+```
+
+## Remarks
+
+- the content can contain anything, including templates
+
+- the `context` object inside the content refers to the **component** context
+
+- the `content` keyword inside the content refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
