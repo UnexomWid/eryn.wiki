@@ -36,3 +36,25 @@ A normal template is similar to the `eval` function, with some differences:
 - the block of code can access the [global scope](https://nodejs.org/api/globals.html). Function and `var` declarations in the code will be added to the [global](https://nodejs.org/api/globals.html#globals_global) object. Variable declarations made using `let` and `const` will be visible globally, but will not be added to the [global](https://nodejs.org/api/globals.html#globals_global) object
 
 - the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
+
+# Conditional Templates
+
+A template that acts like an `if` statement.
+
+## Syntax
+
+```js
+[|? expression |]
+body
+[|end?|]
+```
+
+Just like normal templates, conditional templates also support JavaScript blocks of code. In this case, the block of code (expression) is executed, and the result is converted to a boolean value. The `body` will be rendered only if the result is `true`.
+
+## Remarks
+
+- the body can contain anything, including other templates
+
+- if the conditional template isn't closed with an end template (in this case `[|end?|]`), an exception will be thrown
+
+- if a template starts with `end?` but also contains other non-whitespace text (e.g. `[|end? stuff_here|]`), it is considered a normal template. A template end must only contain the end marker
