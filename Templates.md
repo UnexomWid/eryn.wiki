@@ -57,7 +57,7 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 - if the conditional template isn't closed with an end template (in this case `[|end?|]`), an exception will be thrown
 
-- if a template starts with `end?` but also contains other non-whitespace characters (e.g. the template `[|end? stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, ` ` and `\t`)
+- if a template starts with `end?` but also contains other non-whitespace characters (e.g. the template `[|end? stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 # Loop Template
 
@@ -83,7 +83,7 @@ The body will be rendered for each element of the array. During each iteration, 
 
 - just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
 
-- if a template starts with `end@` but also contains other non-whitespace characters (e.g. the template `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, ` ` and `\t`)
+- if a template starts with `end@` but also contains other non-whitespace characters (e.g. the template `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 # Component Template
 
@@ -153,4 +153,4 @@ The content of a component can be accessed with a normal template, by using the 
 
 - evidently, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
 
-- if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|/ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, ` ` and `\t`)
+- if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|/ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
