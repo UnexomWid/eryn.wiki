@@ -151,6 +151,6 @@ The content of a component can be accessed with a normal template, by using the 
 
 - just like conditional and loop templates, **regular** component templates need to be closed with an end template (in this case `[|/|]`). Not closing the template will result in an exception being thrown
 
-- obviously, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
+- evidently, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
 
 - if a template starts with `/` but also contains other non-whitespace characters (e.g. `[|/ stuff|]`), it is considered a normal template. A template end must only contain the end marker
