@@ -29,7 +29,7 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions, see below). However, they can also be dangerous if not used properly (e.g. input is not sanitized). See [Security concerns](#) for more info.
 
-A normal template is similar to the `eval` function, with some differences:
+The execution of the blocks of code is done using a function similar to `eval`, with some differences:
 
 - unlike `eval`, it does not allow the block of code to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
 
@@ -75,13 +75,15 @@ The body will be rendered for each element of the array. During each iteration, 
 
 ## Remarks
 
+- the body can contain anything, including other templates
+
 - the array must be either of type `Array` or `Object` (in which case it must only contain keys named `0`, `1`, ..., `length - 1`)
 
 - the variable specified by the iterator will be `undefined` outside of the loop body
 
 - just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
 
-- if a template starts with `end@` but also contains other non-whitespace characters(e.g. `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker
+- if a template starts with `end@` but also contains other non-whitespace characters (e.g. `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker
 
 # Component Template
 
@@ -146,3 +148,9 @@ The content of a component can be accessed with a normal template, by using the 
 - the `context` object inside the content refers to the **component** context
 
 - the `content` keyword inside the content refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
+
+- just like conditional and loop templates, **regular** component templates need to be closed with an end template (in this case `[|/|]`). Not closing the template will result in an exception being thrown
+
+- obviously, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
+
+- if a template starts with `/` but also contains other non-whitespace characters (e.g. `[|/ stuff|]`), it is considered a normal template. A template end must only contain the end marker
