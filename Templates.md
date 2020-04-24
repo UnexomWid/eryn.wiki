@@ -1,0 +1,38 @@
+**eryn** supports multiple types of templates.
+
+# Normal Templates
+
+The simplest kind of templates.
+
+## Syntax
+
+```js
+[| block_of_code_here |]
+```
+
+Normal templates contain a block of JavaScript code. This block of code code is executed, and the result is then rendered. Currently, the supported result types are:
+
+- String
+- Number
+- Array
+- Object
+- null
+- undefined
+
+## Remarks
+
+- if the result is either of type `String` or `Number`, it is rendered as-is
+
+- if the result is either of type `Array` or `Object`, it is automatically stringified and rendered as a `String`
+
+- if the result is either `null` or `undefined`, nothing will be rendered
+
+Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions, see below). However, they can also be dangerous if not used properly (e.g. input is not sanitized). See [Security concerns](#) for more info.
+
+A normal template is similar to the `eval` function, with some differences:
+
+- unlike `eval`, it does not allow the script to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
+
+- the block of code can access the [global scope](https://nodejs.org/api/globals.html). Function and `var` declarations in the code will be added to the [global](https://nodejs.org/api/globals.html#globals_global) object. Variable declarations made using `let` and `const` will be visible globally, but will not be added to the [global](https://nodejs.org/api/globals.html#globals_global) object
+
+- the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
