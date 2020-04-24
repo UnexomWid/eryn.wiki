@@ -1,4 +1,4 @@
-**eryn** supports multiple types of templates.
+Templates are the basis of the **eryn** engine. Some templates behave similarly to core elements of high-level programming languages, such as loops and conditional statements.
 
 # Normal Template
 
