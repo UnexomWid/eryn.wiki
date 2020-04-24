@@ -1,4 +1,4 @@
-Templates are the basis of the **eryn** engine. Some templates behave similarly to core elements of high-level programming languages, such as loops and conditional statements.
+Templates are the basis of the **eryn** engine. There are multiple types of templates, all of which are listed below.
 
 # Normal Template
 
