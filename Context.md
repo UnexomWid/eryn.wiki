@@ -11,7 +11,7 @@ Here's a basic example:
 **test.js**
 
 ```js
-erny.render("/path/to/test.eryn", { firstName: "Tyler", lastName: "Bounty" });
+erny.render("/path/to/test.eryn", { "firstName": "Tyler", "lastName": "Bounty" });
 ```
 
 **test.eryn**
