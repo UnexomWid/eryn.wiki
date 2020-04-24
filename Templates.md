@@ -1,6 +1,6 @@
 **eryn** supports multiple types of templates.
 
-# Normal Templates
+# Normal Template
 
 The simplest kind of templates.
 
@@ -37,7 +37,7 @@ A normal template is similar to the `eval` function, with some differences:
 
 - the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
 
-# Conditional Templates
+# Conditional Template
 
 A template that acts like an `if` statement.
 
@@ -57,4 +57,28 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 - if the conditional template isn't closed with an end template (in this case `[|end?|]`), an exception will be thrown
 
-- if a template starts with `end?` but also contains other non-whitespace text (e.g. `[|end? stuff_here|]`), it is considered a normal template. A template end must only contain the end marker
+- if a template starts with `end?` but also contains other non-whitespace characters (e.g. `[|end? stuff|]`), it is considered a normal template. A template end must only contain the end marker
+
+# Loop Template
+
+A template that acts like a `forEach` statement.
+
+## Syntax
+
+```js
+[|@ iterator : array |]
+body
+[|end@|]
+```
+
+The body will be rendered for each element of the array. During each iteration, the current element is stored in the variable with the name specified by the iterator.
+
+## Remarks
+
+- the array must be either of type `Array` or `Object` (in which case it must only contain keys named `0`, `1`, ..., `length - 1`)
+
+- the variable specified by the iterator will be `undefined` outside of the loop body
+
+- just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
+
+- if a template starts with `end@` but also contains other non-whitespace characters(e.g. `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker
