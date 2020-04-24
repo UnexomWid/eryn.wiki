@@ -16,11 +16,16 @@ WIP
 
 If a prebuild isn't available for your platform, the package will need to be compiled. This is automatically done during the installation.
 
-You'll need a C/C++ compiler, as well as [CMake](https://cmake.org) (3.0 or newer). If either of those is missing, you'll see an error message.
+You'll need a C/C++ compiler toolchain for your platform, as well as [CMake](https://cmake.org) (3.0 or newer). If either of those is missing, you'll see an error message.
 
-Here's a list of recommended C/C++ compilers for each platform.
+If you plan on using [Heroku](https://www.heroku.com), and there isn't a prebuild available that works, read [this](https://github.com/cmake-js/cmake-js#heroku).
 
-TODO
+Here are the requirements for each platform:
+
+|  Platform  |                                                                              Compiler                                                                             | Build Tools                                                                                                                             |
+|:----------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------:|-----------------------------------------------------------------------------------------------------------------------------------------|
+| Windows    | [Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools) or [Visual Studio Community](https://visualstudio.microsoft.com/vs/community) | [CMake](https://cmake.org) (v3.0 or higher)                                                                                             |
+| Unix/POSIX | [GCC](https://gcc.gnu.org) or [Clang](https://clang.llvm.org)                                                                                                     | [CMake](https://cmake.org) (v3.0 or higher) + [Ninja](https://ninja-build.org/manual.html) or [Make](https://www.gnu.org/software/make) |
 
 If you want to manually compile the package, run:
 
