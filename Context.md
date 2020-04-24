@@ -11,7 +11,7 @@ Here's a basic example:
 **test.js**
 
 ```js
-erny.render("/path/to/test.eryn", { "firstName": "Tyler", "lastName": "Bounty" });
+erny.render("/path/to/test.eryn", { firstName: "Tyler", lastName: "Bounty" });
 ```
 
 **test.eryn**
@@ -34,9 +34,9 @@ The properties are not limited to strings. You can also use types like `Object` 
 
 ```js
 eryn.render("/path/to/test.eryn", {
-    "user": {
-        "name": "Tyler",
-        "favoriteNumbers": [2, 21, 46]
+    user: {
+        name: "Tyler",
+        favoriteNumbers: [2, 21, 46]
     }
 });
 ```
