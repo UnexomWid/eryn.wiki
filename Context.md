@@ -1,4 +1,4 @@
-# Context
+# Context Object
 
 A `context` object is an object that contains properties which are used to render a file.
 
