@@ -93,3 +93,51 @@ content
 ```
 
 This is just an example. You can change the syntax however you want.
+
+## Remarks
+
+You need to be careful with the syntax, especially with the `templateEnd` option.
+
+Consider `templateEnd = "}}"`. Here's an example of what could go wrong:
+
+```js
+{{component comp.eryn with { test: { hello: "world"}} }}
+```
+
+Due to performance reasons, the compiler looks for the firs occurrence of `}}`, starting after the component template start marker. The first occurrence is here:
+
+```js
+{{component comp.eryn with { test: { hello: "world"}} }}
+                                                   ^^
+```
+
+So, the compiler marks that as the template end, which may lead to problems.
+
+A workaround for this is to separate the braces with a space:
+
+```js
+{{component comp.eryn with { test: { hello: "world"} } }}
+```
+
+Now, the first occurrence is here:
+
+```js
+{{component comp.eryn with { test: { hello: "world"} } }}
+                                                       ^^
+```
+
+In general, you need to be careful about these things:
+
+- `templateEnd`: should not appear anywhere in the template
+
+- `loopSeparator`: should not appear anywhere in the iterator
+
+- `componentSeparator`: should not appear anywhere in the component path
+
+- `componentSelf`: should not appear anywhere in the component context
+
+- `conditionalEnd`: should not begin with `conditionalStart` (as the conditional start is checked first, so a template will always be marked as conditional template start in this case)
+
+- `loopEnd`: should not begin with `loopStart` (as the loop start is checked first, so a template will always be marked as loop template start in this case)
+
+- `componentEnd`: should not begin with `componentStart` (as the component start is checked first, so a template will always be marked as component template start in this case)
