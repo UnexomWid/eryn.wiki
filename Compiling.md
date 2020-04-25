@@ -52,7 +52,7 @@ The `compileDir` function also doesn't return anything, as all it does is to add
 eryn.compileDir("/path/to/dir", [ "*.eryn" ]);
 ```
 
-The supported filter globs are [gitignore-like](https://git-scm.com/docs/gitignore). This means you can do something like:
+The supported filter globs are [gitignore-like](https://git-scm.com/docs/gitignore#_pattern_format). This means you can do something like:
 
 ```js
 eryn.compileDir("/path/to/dir", [ "!*/", "*.eryn" ]);
