@@ -68,9 +68,9 @@ eryn.setOptions({
 After setting those options, the syntax looks like this:
 
 ```js
-{{ block_of_code }}
+{{block_of_code}}
 
-{{ if expression }}
+{{if expression}}
 body
 {{endif}}
 
