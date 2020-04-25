@@ -1,0 +1,95 @@
+# Changing Options
+
+The behavior of the compiler and renderer can be changed through options.
+
+This can be done using the `setOptions` function.
+
+```js
+eryn.setOptions({
+    optionName: "value",
+    someBool: true,
+    ....
+});
+```
+
+It only accepts one parameter: an `Object` containing properties in the form `optionName: newValue`.
+
+## Exceptions
+
+If an option name or value is invalid (e.g. option name doesn't exist, value is `String` instead of `bool`), it is ignored.
+
+# List of options
+
+Below is a list of all available options.
+
+|         Name         |  Type  | Default | Description                                                                                                                                                                                                                                                                                                                                                                        |
+|:--------------------:|:------:|:-------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| bypassCache          | bool   |  false  | If true, the `render` function will always (re)compile files, even if they are present in the cache. This is useful while developing, as you can edit files on the fly. If the file is present in the cache, the old compiled data is deleted                                                                                                                                      |
+| throwOnEmptyContent  | bool   |  false  | If true, will throw an exception if you attempt to use `content` when it is undefined (e.g. in a self-closed component)                                                                                                                                                                                                                                                            |
+| throwOnMissingEntry  | bool   |  false  | If true, throws an exception if a file is not present in the cache when rendering that file. This is useful if you want to manually compile all files and prevent path-related errors (i.e. not the same path as in the cache, which results in recompilation). In other words, the `render` function will no longer automatically compile files that are not present in the cache |
+| ignoreBlankPlaintext | bool   |  false  | If true, the compiler will ignore plaintext that only contains whitespace characters (i.e. `\r`, `\n`, `\t` and space). This is useful if you write consecutive templates on new lines for clarity, but you want them to be rendered directly one after the other with no space or lines between. This is useful when rendering binary files                                       |
+| templateStart        | string |   [\|   | The string which marks the beginning of a template                                                                                                                                                                                                                                                                                                                                 |
+| templateEnd          | string |   \|]   | The string which marks the end of a template                                                                                                                                                                                                                                                                                                                                       |
+| conditionalStart     | string |    ?    | The string which marks the template as a conditional template start (like `if`)                                                                                                                                                                                                                                                                                                    |
+| conditionalEnd       | string |   end?  | The string which marks the template as a conditional template end (like `endif`)                                                                                                                                                                                                                                                                                                   |
+| loopStart            | string |    @    | The string which marks the template as a loop template start (like `for`)                                                                                                                                                                                                                                                                                                          |
+| loopEnd              | string |   end@  | The string which marks the template as a loop template end (like `endfor`)                                                                                                                                                                                                                                                                                                         |
+| loopSeparator        | string |    :    | The string which separates the iterator from the array (like `of` in `for ... of ...`)                                                                                                                                                                                                                                                                                             |
+| componentStart       | string |    %    | The string which marks the template as a component template start                                                                                                                                                                                                                                                                                                                  |
+| componentEnd         | string |    /    | The string which marks the template as a component template end                                                                                                                                                                                                                                                                                                                    |
+| componentSeparator   | string |    :    | The string which separates the component name from the context                                                                                                                                                                                                                                                                                                                     |
+| componentSelf        | string |    /    | The string at the end of the template which marks the component as self-closing                                                                                                                                                                                                                                                                                                    |
+
+## Example
+
+By using the `setOptions` function, you can change the syntax however you like.
+
+Here's an example which was previously shown.
+
+```js
+eryn.setOptions({
+    templateStart: "{{",
+    templateEnd: "}}",
+
+    conditionalStart: "if",
+    conditionalEnd: "endif",
+
+    loopStart: "for",
+    loopEnd: "endfor",
+    loopSeparator: "of",
+    
+    componentStart: "component",
+    componentEnd: "endcomp",
+    componentSeparator: "with",
+    componentSelf: "self"
+});
+```
+
+After setting those options, the syntax looks like this:
+
+```js
+{{ block_of_code }}
+
+{{ if expression }}
+body
+{{endif}}
+
+{{for iterator of array}}
+body
+{{endfor}}
+
+
+{{component comp_path}}
+content
+{{endcomp}}
+
+{{component comp_path self}}
+
+{{component comp_path with context}}
+content
+{{endcomp}}
+
+{{component comp_path with context self}}
+```
+
+This is just an example. You can change the syntax however you want.
