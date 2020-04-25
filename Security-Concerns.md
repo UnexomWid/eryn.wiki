@@ -39,7 +39,7 @@ The number is 5.
 
 While this allows you to do many things, it is evident that this is dangerous if you trust any input.
 
-Due to performance reasons, and to allow this flexibility, **eryn** trusts your input and only checks for rendering errors.
+Due to performance reasons, and in order to allow this flexibility, **eryn** trusts your input and only checks for rendering errors.
 
 There are some limitations imposed by [N-API](https://nodejs.org/api/n-api.html) regarding the execution of JavaScript code, which are also listed [here](https://github.com/UnexomWid/eryn/wiki/Templates#code-execution).
 
