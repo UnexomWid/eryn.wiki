@@ -1,6 +1,6 @@
 # Changing Options
 
-The behavior of the compiler and renderer can be changed through options.
+The behavior of the compiler and renderer can be changed through various options.
 
 This can be done using the `setOptions` function.
 
