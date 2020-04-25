@@ -136,8 +136,8 @@ In general, you need to be careful about these things:
 
 - `componentSelf`: should not appear anywhere in the component context
 
-- `conditionalEnd`: should not begin with `conditionalStart` (as the conditional start is checked first, so a template will always be marked as conditional template start in this case)
+- `conditionalEnd`: should not begin with `conditionalStart` (as the conditional start is checked first, so a template will always be marked as a conditional template start in this case)
 
-- `loopEnd`: should not begin with `loopStart` (as the loop start is checked first, so a template will always be marked as loop template start in this case)
+- `loopEnd`: should not begin with `loopStart` (as the loop start is checked first, so a template will always be marked as a loop template start in this case)
 
-- `componentEnd`: should not begin with `componentStart` (as the component start is checked first, so a template will always be marked as component template start in this case)
+- `componentEnd`: should not begin with `componentStart` (as the component start is checked first, so a template will always be marked as a component template start in this case)
