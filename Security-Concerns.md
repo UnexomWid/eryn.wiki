@@ -53,7 +53,7 @@ The limitations are as follows:
 
 However, even with those limitations in place, things can still go wrong.
 
-**!!! Therefore, it is highly recommended to sanitize ALL inputs that come from sources you have no control over !!!**
+**!!! Therefore, it is highly recommended to sanitize ALL inputs that come from sources you have no control over. With great power comes great responsibility !!!**
 
 ## Disclaimer
 
