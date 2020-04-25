@@ -1,0 +1,73 @@
+# Cache
+
+In order to increase the rendering speed, **eryn** uses a cache.
+
+When you render a file, it is first compiled and then placed in the cache. The cache associates the file path with the compiled data, such that if you render the same file in the future, the cache entry is used and the file is not compiled again.
+
+# Compiling Files
+
+As previously stated, the `render` function automatically compiles files that are not in the cache. However, you can also manually compile a file, or even a whole directory. This is useful, for example, when you want to compile all the files when the server starts, so the `render` function can just directly render from the cache.
+
+You can compile a single file like this:
+
+```js
+eryn.compile("/path/to/file.eryn);
+```
+
+Note that it is recommended to specify the absolute path to the file:
+
+```js
+eryn.compile(path.join(__dirname, "file.eryn"));
+```
+
+This is because the cache associates the file path (that you pass) to the compiled data. So, if you compile a file like this:
+
+```js
+eryn.compile("file.eryn");
+```
+
+...and render it like this:
+
+```js
+eryn.render(path.join(__dirname, "file.eryn"), { });
+```
+
+The file will be recompiled, because there is no entry in the cache with that exact path. So, you should avoid passing relative paths, and you should make sure that the paths are identical (e.g. no different or additional characters, like `\` instead of `/`, or uppercase instead of lowercase).
+
+## Exceptions
+
+If an error occurs while compiling the file, it will be thrown as an exception.
+
+# Compiling Directories
+
+You can also compile all files in a directory, that match a specific filter, by using the `compileDir` function.
+
+```js
+eryn.compileDir("/path/to/dir", [ "*.eryn" ]);
+```
+
+The supported filter globs are [gitignore-like](https://git-scm.com/docs/gitignore). This means you can do something like:
+
+```js
+eryn.compileDir("/path/to/dir", [ "!*/", "*.eryn" ]);
+```
+
+...which only compiles the files that match `*.eryn`, and will also not search in the subdirectories.
+
+Please note that the order of the filters matters.
+
+```js
+eryn.compileDir("/path/to/dir", [ "!*/", "components/", "*.eryn" ]);
+```
+
+This will compile all files that match `*.eryn` from the current directory, as well as the `components` directory, but **not** any other subdirectories.
+
+```js
+eryn.compileDir("/path/to/dir", [ "components/", "!*/", "*.eryn" ]);
+```
+
+...while this will compile all files that match `*.eryn` **only** from the current directory. You can see that the `!*/` filter will overwrite the `components/` filter.
+
+## Exceptions
+
+If an error occurs while compiling a file, it will be printed on the screen, but no exception will be thrown.
