@@ -96,7 +96,7 @@ This is just an example. You can change the syntax however you want.
 
 ## Remarks
 
-You need to be careful with the syntax, especially with the `templateEnd` option.
+When changing the syntax, you need to be careful, especially with the `templateEnd` option.
 
 Consider `templateEnd = "}}"`. Here's an example of what could go wrong:
 
@@ -104,7 +104,7 @@ Consider `templateEnd = "}}"`. Here's an example of what could go wrong:
 {{component comp.eryn with { test: { hello: "world"}} }}
 ```
 
-Due to performance reasons, the compiler looks for the firs occurrence of `}}`, starting after the component template start marker. The first occurrence is here:
+Due to performance reasons, the compiler looks for the first occurrence of `}}`, starting after the component template start marker. The first occurrence is here:
 
 ```js
 {{component comp.eryn with { test: { hello: "world"}} }}
