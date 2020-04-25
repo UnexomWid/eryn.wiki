@@ -2,6 +2,22 @@
 
 Most of the template types use JavaScript blocks of code, in order to provide flexibility. However, this can backfire if you are not careful.
 
+Code execution is present in:
+
+- **normal templates**
+
+- **conditional templates** (the expression)
+
+- **loop templates** (the iterator, and also the array)
+
+- **component templates** (the context)
+
+> While the iterator (in loop templates) is not directly executed, it is assigned to.
+>
+> However, the name of the iterator is fully controlled by the developer, so nothing bad should happen if you are careful.
+
+Consider the following example:
+
 ```js
 [|block_of_code|]
 ```
@@ -21,11 +37,11 @@ The number is [|x|].
 The number is 5.
 ```
 
-While this allows you to do many things, it is evident that this is dangerous if you trust the input instead of sanitizing it.
+While this allows you to do many things, it is evident that this is dangerous if you trust any input.
 
 Due to performance reasons, and to allow this flexibility, **eryn** trusts your input and only checks for rendering errors.
 
-There are some limitations imposed by [N-API](https://nodejs.org/api/n-api.html) regarding the execution of JavaScript code, which were also listed [here](https://github.com/UnexomWid/eryn/wiki/Templates#code-execution).
+There are some limitations imposed by [N-API](https://nodejs.org/api/n-api.html) regarding the execution of JavaScript code, which are also listed [here](https://github.com/UnexomWid/eryn/wiki/Templates#code-execution).
 
 The limitations are as follows:
 
@@ -37,7 +53,7 @@ The limitations are as follows:
 
 However, even with those limitations in place, things can still go wrong.
 
-**Therefore, it is highly recommended to sanitize all inputs that come from sources you don't control!**
+**!!! Therefore, it is highly recommended to sanitize all inputs that come from sources you don't control !!!**
 
 ## Disclaimer
 
