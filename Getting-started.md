@@ -51,7 +51,7 @@ cmake-js compile
 
 Here's an example that shows a glimpse of what **eryn** can do.
 
-> Note: if you don't like the syntax, see below [Changing the syntax](#Changing-the-syntax)
+> Note: if you don't like the syntax, see below [Changing the syntax](#Changing-the-syntax).
 
 **test.js**
 
