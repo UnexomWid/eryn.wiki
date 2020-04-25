@@ -1,6 +1,6 @@
 # Rendering Sanitized Input
 
-Most of the template types use JavaScript blocks of code, in order to provide flexibility. However, this can backfire if you are not careful.
+All template types use JavaScript blocks of code in order to provide flexibility. However, this can backfire if you are not careful.
 
 Code execution is present in:
 
