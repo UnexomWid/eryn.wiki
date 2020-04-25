@@ -27,6 +27,8 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 - if the result is either `null` or `undefined`, nothing will be rendered
 
+### Code execution
+
 Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions, see below). However, they can also be dangerous if not used properly (e.g. input is not sanitized). See [Security concerns](#) for more info.
 
 The execution of the blocks of code is done using a function similar to `eval`, with some differences:
