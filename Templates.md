@@ -7,7 +7,7 @@ The simplest kind of templates.
 ## Syntax
 
 ```js
-[| block_of_code_here |]
+[|block_of_code_here|]
 ```
 
 Normal templates contain a block of JavaScript code. This block of code code is executed, and the result is then rendered. Currently, the supported result types are:
@@ -44,7 +44,7 @@ A template that acts like an `if` statement.
 ## Syntax
 
 ```js
-[|? expression |]
+[|? expression|]
 body
 [|end?|]
 ```
@@ -66,7 +66,7 @@ A template that acts like a `forEach` statement.
 ## Syntax
 
 ```js
-[|@ iterator : array |]
+[|@ iterator : array|]
 body
 [|end@|]
 ```
@@ -92,7 +92,7 @@ Renders the contents of another file, with optional context and content.
 ## Syntax
 
 ```js
-[|% comp_path |]
+[|% comp_path|]
 content
 [|/|]
 ```
@@ -102,7 +102,7 @@ content
 ```
 
 ```js
-[|% comp_path : context |]
+[|% comp_path : context|]
 content
 [|/|]
 ```
