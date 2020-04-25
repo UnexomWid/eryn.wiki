@@ -2,7 +2,7 @@
 
 In order to increase the rendering speed, **eryn** uses a cache.
 
-When you render a file, it is first compiled and then placed in the cache. The cache associates the file path with the compiled data, such that if you render the same file in the future, the cache entry is used and the file is not compiled again.
+When you render a file, it is first compiled and then placed in the cache. The cache associates the file path with the compiled data, such that if you render the same file in the future, the cache entry will used and the file won't be compiled again.
 
 # Compiling Files
 
