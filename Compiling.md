@@ -8,10 +8,12 @@ When you render a file, it is first compiled and then placed in the cache. The c
 
 As previously stated, the `render` function automatically compiles files that are not in the cache. However, you can also manually compile a file, or even a whole directory. This is useful, for example, when you want to compile all the files when the server starts, so the `render` function can just directly render from the cache.
 
+The `compile` function doesn't return anything, as all it does is to add an entry to the cache (the file path, along with the compiled data).
+
 You can compile a single file like this:
 
 ```js
-eryn.compile("/path/to/file.eryn);
+eryn.compile("/path/to/file.eryn");
 ```
 
 Note that it is recommended to specify the absolute path to the file:
@@ -34,6 +36,8 @@ eryn.render(path.join(__dirname, "file.eryn"), { });
 
 The file will be recompiled, because there is no entry in the cache with that exact path. So, you should avoid passing relative paths, and you should make sure that the paths are identical (e.g. no different or additional characters, like `\` instead of `/`, or uppercase instead of lowercase).
 
+This is because the cache uses a hash map behind the scenes, and uses the paths as keys for performance reasons.
+
 ## Exceptions
 
 If an error occurs while compiling the file, it will be thrown as an exception.
@@ -41,6 +45,8 @@ If an error occurs while compiling the file, it will be thrown as an exception.
 # Compiling Directories
 
 You can also compile all files in a directory, that match a specific filter, by using the `compileDir` function.
+
+The `compileDir` function also doesn't return anything, as all it does is to add an entry to the cache (the file path, along with the compiled data) for each file it compiles.
 
 ```js
 eryn.compileDir("/path/to/dir", [ "*.eryn" ]);
