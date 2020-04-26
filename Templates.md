@@ -160,6 +160,47 @@ The body will be rendered for each element of the array. During each iteration, 
 
 - if a template starts with `end@` but also contains other non-whitespace characters (e.g. the template `[|end@ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
+## Example
+
+Consider the following context:
+
+```js
+{
+    users: [
+        {
+            name: "Tyler",
+            age: 21
+        },
+        {
+            name: "Alex",
+            age: 22
+        },
+        {
+            name: "Tom",
+            age: 24
+        }
+    ]
+}
+```
+
+This:
+
+```js
+[|@ user : context.users|]
+My name is [|user.name|] and I am [|user.age|] years old.
+[|end@|]
+```
+
+will be rendered as:
+
+```js
+My name is Tyler and I am 21 years old.
+
+My name is Alex and I am 22 years old.
+
+My name is Tom and I am 24 years old.
+```
+
 # Component Template
 
 Renders the contents of another file, with optional context and content.
