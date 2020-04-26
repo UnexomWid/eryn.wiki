@@ -8,10 +8,6 @@ npm i eryn
 
 If a prebuild is available for your platform, you're good to go. If not, see below [Compiling the package](#Compiling-the-package).
 
-Here's a list of available prebuilds:
-
-WIP
-
 ## Compiling the package
 
 If a prebuild isn't available for your platform, the package will need to be compiled. This is automatically done during the installation.
