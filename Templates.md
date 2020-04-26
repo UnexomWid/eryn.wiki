@@ -58,7 +58,7 @@ The context is [|context|]
 
 Hello, [|context.firstName|] [|context.lastName|]!
 
-The last 3 characters of the first string: [| context.strings[0].substring(context.strings[0].length - 3) |]
+The last 3 chars of the first string: [| context.strings[0].substring(context.strings[0].length - 3) |]
 ```
 
 ...will be rendered as:
