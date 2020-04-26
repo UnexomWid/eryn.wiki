@@ -2,7 +2,7 @@ Templates are the basis of the **eryn** engine. There are multiple types of temp
 
 # Normal Template
 
-The simplest kind of templates.
+The simplest kind of template.
 
 ## Syntax
 
