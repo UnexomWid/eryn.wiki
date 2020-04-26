@@ -2,7 +2,7 @@
 
 The behavior of the compiler and renderer can be changed through various options.
 
-This can be done using the `setOptions` function.
+Simply use the `setOptions` function.
 
 ```js
 eryn.setOptions({
