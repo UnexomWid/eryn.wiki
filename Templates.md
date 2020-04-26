@@ -68,7 +68,7 @@ The context is {"firstName":"Tyler","lastName":"Bounty","strings":["hello","worl
 
 Hello, Tyler Bounty!
 
-The last 3 characters of the first string: llo
+The last 3 chars of the first string: llo
 ```
 
 # Conditional Template
