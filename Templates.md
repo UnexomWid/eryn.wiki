@@ -39,6 +39,38 @@ The execution of the blocks of code is done using a function similar to `eval`, 
 
 - the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
 
+## Example
+
+Consider the following context:
+
+```js
+{
+    firstName: "Tyler",
+    lastName: "Bounty",
+    strings: ["hello", "world"]
+}
+```
+
+This:
+
+```js
+The context is [|context|]
+
+Hello, [|context.firstName|] [|context.lastName|]!
+
+The last 3 characters of the first string: [| context.strings[0].substring(context.strings[0].length - 3) |]
+```
+
+...will be rendered as:
+
+```js
+The context is {"firstName":"Tyler","lastName":"Bounty","strings":["hello","world"]}
+
+Hello, Tyler Bounty!
+
+The last 3 characters of the first string: llo
+```
+
 # Conditional Template
 
 A template that acts like an `if` statement.
@@ -60,6 +92,47 @@ Just like normal templates, conditional templates also support JavaScript blocks
 - if the conditional template isn't closed with an end template (in this case `[|end?|]`), an exception will be thrown
 
 - if a template starts with `end?` but also contains other non-whitespace characters (e.g. the template `[|end? stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+
+## Example
+
+Consider the following context:
+
+```js
+{
+    name: "Tyler",
+    renderGreeting: true,
+    showTitle: false,
+    randomObject: {
+        hello: "world",
+        nums: [10, 20, 30, 40]
+    }
+}
+```
+
+This:
+
+```js
+[|? context.renderGreeting|]
+Hello, [|context.name|].
+[|end?|]
+[|? context.showTitle|]
+Title goes here.
+[|end?|]
+[|? context.randomObject.nums.length >= 4|]
+The length is >= 4.
+[|end?|]
+```
+
+...will be rendered as:
+
+```js
+
+
+Hello, Tyler.
+
+The length is >= 4.
+
+```
 
 # Loop Template
 
