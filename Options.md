@@ -16,7 +16,7 @@ It only accepts one parameter: an `Object` containing properties in the form `op
 
 ## Exceptions
 
-If an option name or value is invalid (e.g. option name doesn't exist, value is `String` instead of `bool`), it is ignored.
+If an option name or value is invalid (e.g. option name doesn't exist, value is `String` instead of `bool`), it is ignored. No exception are thrown.
 
 # List of options
 
