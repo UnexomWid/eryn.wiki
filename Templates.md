@@ -259,14 +259,70 @@ The content of a component can be accessed with a normal template, by using the 
 
 ## Remarks
 
-- the content can contain anything, including templates
+- the `content` can contain anything, including templates
 
-- the `context` object inside the content refers to the **component** context
+- the `content` only makes sense when talking about **regular components**. Self-closing components, as well as files rendered using the `render` function, have no content
 
-- the `content` keyword inside the content refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
+- the `context` object inside the `content` refers to the **component** context
+
+- the `content` keyword inside the `content` refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
 
 - just like conditional and loop templates, **regular** component templates need to be closed with an end template (in this case `[|/|]`). Not closing the template will result in an exception being thrown
 
 - evidently, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
 
 - if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|/ stuff|]`), it is considered a normal template. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+
+## Example
+
+Consider the following context:
+
+```js
+{
+    title: {
+        text: "Hello",
+        size: 16
+    }
+}
+```
+
+This:
+
+```js
+Here are the components:
+[|% comp.eryn : context.title|]
+This is the content. It can see the context: [|context|]
+[|/|]
+[|% comp.eryn : {text: "World", size: 32}|]
+This is the content. It can see the context: [|context|]
+[|/|]
+[|% comp2.eryn /|]
+```
+
+**comp.eryn**
+
+```js
+The title is [|context.text|] and has a size of [|context.size|].
+[|content|]
+```
+
+**comp2.eryn**
+
+```js
+This is a component with no content or context.
+```
+
+...will be rendered as:
+
+```js
+Here are the components:
+The title is Hello and has a size of 16.
+
+This is the content. It can see the context: {"text":"Hello","size":16}
+
+The title is World and has a size of 32.
+
+This is the content. It can see the context: {"text":"World","size":32}
+
+This is a component with no content or context.
+```
