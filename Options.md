@@ -28,6 +28,8 @@ Below is a list of all available options.
 | throwOnEmptyContent  | bool   |  false  | If true, the `render` function will throw an exception if you attempt to use `content` when it is undefined (e.g. in a self-closed component)                                                                                                                                                                                                                                                                |
 | throwOnMissingEntry  | bool   |  false  | If true, the `render` function will throw an exception if a file is not present in the cache when rendering that file. This is useful if you want to manually compile all files and prevent path-related errors (i.e. not the same path as in the cache, which results in recompilation). In other words, the `render` function will no longer automatically compile files that are not present in the cache |
 | ignoreBlankPlaintext | bool   |  false  | If true, the compiler will ignore plaintext that only contains whitespace characters (i.e. `\r`, `\n`, `\t` and space). This is useful if you write consecutive templates on new lines for clarity, but you want them to be rendered directly one after the other with no spaces or lines between. You can use this for rendering binary files                                                               |
+| logRenderTime        | bool   |  false  | If true, the render time (in microseconds) will be logged every time the `render` function is executed                                                                                                                                                                                                                                                                                                       |
+| templateEscape       | char   |    \\   | The character which escapes a `templateEnd` marker                                                                                                                                                                                                                                                                                                                                                           |
 | templateStart        | string |   [\|   | The string which marks the beginning of a template                                                                                                                                                                                                                                                                                                                                                           |
 | templateEnd          | string |   \|]   | The string which marks the end of a template                                                                                                                                                                                                                                                                                                                                                                 |
 | conditionalStart     | string |    ?    | The string which marks the template as a conditional template start (like `if`)                                                                                                                                                                                                                                                                                                                              |
@@ -113,22 +115,55 @@ Due to performance reasons, the compiler looks for the first occurrence of `}}`,
 
 So, the compiler marks that as the template end, which may lead to problems.
 
-A workaround for this is to separate the braces with a space:
+The solution is to use the `templateEscape` marker:
 
 ```js
-{{component comp.eryn with { test: { hello: "world"} } }}
+{{component comp.eryn with { test: { hello: "world"\}} }}
 ```
 
-Now, the first occurrence is here:
+Now, that occurrence will be marked as escaped, so the next occurrence will be chosen:
 
 ```js
-{{component comp.eryn with { test: { hello: "world"} } }}
+{{component comp.eryn with { test: { hello: "world"\}} }}
+                                                    ^^ (escaped)
+{{component comp.eryn with { test: { hello: "world"\}} }}
                                                        ^^
 ```
 
+Here's another example:
+
+```js
+{{component comp.eryn with { test: { hello: "world"}}}}
+                                                   ^^
+```
+
+The escape will be done as follows:
+
+```js
+{{component comp.eryn with { test: { hello: "world"}\}}}
+                                                     ^^ (escaped)
+{{component comp.eryn with { test: { hello: "world"}\}}}
+                                                      ^^
+```
+
+> Tip: the escape character advances the index by **1**.
+>
+> Therefore, placing the escape character like this:
+> 
+> ```js
+> {{component comp.eryn with { test: { hello: "world"\}}}}
+>                                                     ^^ (escaped)
+> {{component comp.eryn with { test: { hello: "world"\}}}}
+>                                                      ^^
+> ```
+>
+> ...will still lead to problems.
+
+## Syntax Tips
+
 In general, you need to be careful about these things:
 
-- `templateEnd`: should not appear anywhere in the template
+- `templateEnd`: should not appear anywhere in the template (can be solved with `templateEscape`)
 
 - `loopSeparator`: should not appear anywhere in the iterator
 
