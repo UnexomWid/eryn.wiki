@@ -107,7 +107,7 @@ Hello, [|context.test|]!
 This is a self closing component with no content!
 ```
 
-The **render** function will return a byte buffer, containing:
+The **render** function will return an `ArrayBuffer`, containing:
 
 ```
 Welcome, Tyler Bounty!
