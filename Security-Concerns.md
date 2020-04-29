@@ -90,7 +90,11 @@ The limitations are as follows:
 
 ## Conclusion
 
-**!!! It is highly recommended to **NOT** use the `eval` function, and to sanitize ALL inputs if you are rendering a file that will be executed (like HTML or JS). With great power comes great responsibility !!!**
+**!!!**
+
+**It is highly recommended to NOT use the `eval` function, and to sanitize ALL inputs if you are rendering a file that will be executed (like HTML or JS). With great power comes great responsibility**
+
+**!!!**
 
 ## Disclaimer
 
