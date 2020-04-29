@@ -30,7 +30,7 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 ### Code execution
 
-Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions). However, they can also be dangerous if not written properly. See [Security concerns](https://github.com/UnexomWid/eryn/wiki/Security-Concerns) for more info.
+Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions). However, they can also be dangerous if not written properly. See [Security Concerns](https://github.com/UnexomWid/eryn/wiki/Security-Concerns) for more info.
 
 The execution of the blocks of code is done using a function similar to `eval`, with some differences:
 
