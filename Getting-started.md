@@ -43,6 +43,10 @@ npm i -g cmake-js
 cmake-js compile
 ```
 
+> If you want to compile for Node.js 10+, use [cmake-js](https://github.com/cmake-js/cmake-js) v6.0.0 or newer.
+>
+> Otherwise, use [cmake-js](https://github.com/cmake-js/cmake-js) v5.
+
 # Quick examples
 
 Here's an example that shows a glimpse of what **eryn** can do.
