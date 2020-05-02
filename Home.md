@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.png" alt="eryn">
+  <img src="images/logo.png" alt="eryn">
 </p>
 
 # Welcome
