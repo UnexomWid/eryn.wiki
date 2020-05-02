@@ -8,6 +8,15 @@ npm i eryn
 
 If a prebuild is available for your platform, you're good to go. If not, see below [Compiling the package](#Compiling-the-package).
 
+## Prebuilds
+
+|                    OS                   | Arch |                  Compiler                 |  Node  | ABI |
+|:---------------------------------------:|:----:|:-----------------------------------------:|:------:|:---:|
+|  Windows 10.0.18362 (SDK 10.0.17763.0)  | ia32 |             MSVC 19.24.28316.0            | 13.0.0 |  79 |
+|  Windows 10.0.18362 (SDK 10.0.17763.0)  |  x64 |             MSVC 19.24.28316.0            | 13.0.0 |  79 |
+| Fedora 32 (Linux 5.6.8-300.fc32.x86_64) | ia32 | GCC 10.0.1 20200328 (Red Hat 10.0.1-0.11) | 14.0.0 |  83 |
+| Fedora 32 (Linux 5.6.8-300.fc32.x86_64) |  x64 | GCC 10.0.1 20200328 (Red Hat 10.0.1-0.11) | 14.0.0 |  83 |
+
 ## Compiling the package
 
 If a prebuild isn't available for your platform, the package will need to be compiled. This is automatically done during the installation.
