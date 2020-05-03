@@ -3,7 +3,7 @@
 Installing **eryn** is pretty straightforward.
 
 ```shell
-npm i eryn
+npm i eryn --save
 ```
 
 If a prebuild is available for your platform, you're good to go. If not, see below [Compiling the package](#Compiling-the-package).
