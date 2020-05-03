@@ -21,3 +21,5 @@
 ### Other
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Security Concerns](https://github.com/UnexomWid/eryn/wiki/Security-Concerns)
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Known Issues](https://github.com/UnexomWid/eryn/wiki/Known-Issues)
