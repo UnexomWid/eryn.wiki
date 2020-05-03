@@ -16,13 +16,12 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 - Number
 - Array
 - Object
-- ArrayBuffer
 - null
 - undefined
 
 ## Remarks
 
-- if the result is either of type `String`, `Number` or `ArrayBuffer`, it is rendered as-is
+- if the result is either of type `String` or `Number`, it is rendered as-is
 
 - if the result is either of type `Array` or `Object`, it is automatically stringified and rendered as a `String`
 
