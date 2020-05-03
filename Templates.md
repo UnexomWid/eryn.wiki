@@ -84,7 +84,7 @@ body
 [|end?|]
 ```
 
-Just like normal templates, conditional templates also support JavaScript blocks of code. In this case, the block of code (expression) is executed, and the result is converted to a boolean value. The `body` will be rendered only if the result is `true`.
+Just like normal templates, conditional templates also support JavaScript blocks of code. In this case, the block of code (expression) is executed, and the result is converted to a boolean value. The `body` will be only rendered if the result is `true`.
 
 ## Remarks
 
@@ -134,6 +134,28 @@ Hello, Tyler.
 The length is >= 4.
 
 ```
+
+# Inverted Conditional Template <sup>`since 0.2.0`</sup>
+
+Like a conditional template, except that it negates the expression.
+
+## Syntax
+
+```js
+[|! expression|]
+body
+[|end!|]
+```
+
+The `body` will be only rendered if the result is `false`.
+
+## Remarks
+
+- the body can contain anything, including other templates
+
+- if the inverted conditional template isn't closed with an end template (in this case `[|end!|]`), an exception will be thrown
+
+- if a template starts with `end!` but also contains other non-whitespace characters (e.g. the template `[|end! stuff|]`), an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 # Loop Template
 
