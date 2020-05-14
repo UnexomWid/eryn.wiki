@@ -65,7 +65,7 @@ Hello, Tyler Bounty!
 The last 3 chars of the first string: llo
 ```
 
-# Void Template <sup>`since 0.2.0`</sup>
+# Void Template <sup>since 0.2.0</sup>
 
 Like a normal template, except it doesn't render anything.
 
@@ -175,7 +175,7 @@ The length is >= 4.
 
 ```
 
-# Inverted Conditional Template <sup>`since 0.2.0`</sup>
+# Inverted Conditional Template <sup>since 0.2.0</sup>
 
 Like a conditional template, except that it negates the expression.
 
@@ -215,9 +215,11 @@ The body will be rendered for each element of the array. During each iteration, 
 
 - the body can contain anything, including other templates
 
-- the array must be either of type `Array` or `Object` (in which case it must only contain keys named `0`, `1`, ..., `length - 1`)
+- the array must be either of type `Array` or `Object`
 
-- the variable specified by the iterator will be `undefined` outside of the loop body
+- <sup>since 0.2.0</sup> if the array is an object, the loop will iterate through the properties. In this case, the iterator will be an object: `{ key: property_key, value: property_value }`
+
+- <sup>since 0.2.0</sup> the iterator will be stored in the `local` object (see [here](https://github.com/UnexomWid/eryn/wiki/Local))
 
 - just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
 
@@ -333,6 +335,8 @@ The content of a component can be accessed with a normal template, by using the 
 - just like conditional and loop templates, **regular** component templates need to be closed with an end template (in this case `[|/|]`). Not closing the template will result in an exception being thrown
 
 - evidently, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
+
+- <sup>since 0.2.0</sup> `local` objects will not be shared with any components (see [here](https://github.com/UnexomWid/eryn/wiki/Local))
 
 - if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|/ stuff|]`), it is an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
