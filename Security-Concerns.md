@@ -4,7 +4,7 @@ All template types use JavaScript blocks of code in order to provide flexibility
 
 The only code that will be executed by the renderer is the one that you write in the templates. Code execution is present in:
 
-- **normal templates**
+- **normal templates** and all derivatives
 
 - **conditional templates** (the expression)
 
