@@ -1,4 +1,4 @@
-# Local Object <sup>`since 0.2.0`</sup>
+# Local Object <sup>since 0.2.0</sup>
 
 A `local` object is an object used to store data locally.
 
