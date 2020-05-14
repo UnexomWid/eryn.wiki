@@ -71,6 +71,53 @@ Hello, Tyler Bounty!
 The last 3 chars of the first string: llo
 ```
 
+# Void Template <sup>`since 0.2.0`</sup>
+
+Like a normal template, except it doesn't render anything.
+
+## Syntax
+
+```js
+[|# block_of_code_here|]
+```
+
+Void templates are useful when you want to execute a block of code silently (e.g. when declaring a local variable).
+
+## Example
+
+This:
+
+```js
+[|# local.x = 5 |]
+
+[| local.x |]
+```
+
+...will be rendered as:
+
+```js
+
+5
+```
+
+However, this:
+
+```js
+[| local.x = 5 |]
+
+[| local.x |]
+```
+
+...will be rendered as:
+
+```js
+5
+
+5
+```
+
+The void template suppresses the unwanted output from the local variable assignment.
+
 # Conditional Template
 
 A template that acts like an `if` statement.
