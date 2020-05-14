@@ -4,9 +4,11 @@ All template types use JavaScript blocks of code in order to provide flexibility
 
 The only code that will be executed by the renderer is the one that you write in the templates. Code execution is present in:
 
-- **normal templates** and all derivatives
+- **normal templates** (and all derivatives)
 
 - **conditional templates** (the expression)
+
+- **inverted conditional templates** (the expression)
 
 - **loop templates** (the iterator, and also the array)
 
@@ -25,7 +27,7 @@ Consider the following example:
 This simply runs the block of code, and renders the result. Therefore, something like this can be done:
 
 ```js
-[| x = 5 |]
+[|# x = 5 |]
 The number is [|x|].
 [| x = undefined |]
 ```
@@ -33,7 +35,6 @@ The number is [|x|].
 ...which will be rendered as:
 
 ```js
-5
 The number is 5.
 ```
 
@@ -77,18 +78,6 @@ eval("while(true) x.push(0);");
 Due to performance reasons, and in order to allow this flexibility, **eryn** trusts your input and only checks for rendering errors. Also, **eryn** can render any type of content (even binary), so it doesn't know what you want to render (HTML, JS, CSS, PDF, etc). Therefore, it can't sanitize the input for all cases.
 
 You are responsible for sanitizing the input, depending on what type of content you want to render.
-
-## Code Execution Limitations
-
-There are some limitations imposed by [N-API](https://nodejs.org/api/n-api.html) regarding the execution of JavaScript code, which are also listed [here](https://github.com/UnexomWid/eryn/wiki/Templates#code-execution).
-
-The limitations are as follows:
-
-- unlike `eval`, it does not allow the block of code to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
-
-- the block of code can access the [global scope](https://nodejs.org/api/globals.html). Function and `var` declarations in the code will be added to the [global](https://nodejs.org/api/globals.html#globals_global) object. Variable declarations made using `let` and `const` will be visible globally, but will not be added to the [global](https://nodejs.org/api/globals.html#globals_global) object
-
-- the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
 
 ## Conclusion
 
