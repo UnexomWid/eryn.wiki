@@ -117,7 +117,7 @@ So, the following blocks are equal:
 [|end@|]
 ```
 
-This conversion only appliers to loop iterators. This:
+This conversion only applies to loop iterators. This:
 
 ```js
 [|@ item : items|]
