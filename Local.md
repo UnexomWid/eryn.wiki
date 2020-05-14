@@ -57,7 +57,7 @@ Main file local after: {"name":"Tyler"}
 Hello, Tyler!
 ```
 
-As you can see, other components can't see the local stored in this file. Think of it like this:
+As you can see, the other component can't see the local stored in this file. Think of it like this:
 
 ```js
 var backup = local;
