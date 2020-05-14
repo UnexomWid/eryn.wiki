@@ -57,7 +57,7 @@ Main file local after: {"name":"Tyler"}
 Hello, Tyler!
 ```
 
-As you can see, the other component can't see the local stored in this file. Think of it like this:
+As you can see, the component can't see the local stored in this file. Think of it like this:
 
 ```js
 var backup = local;
@@ -77,8 +77,10 @@ Loop iterators are stored in the `local` object. Consider the following context:
 }
 ```
 
+This:
+
 ```js
-[|@ item : items|]
+[|@ item : context.items|]
 [|item|]
 [|end@|]
 ```
@@ -106,13 +108,13 @@ Here, `item` is actually part of the `local` object. Behind the scenes, the comp
 So, the following blocks are equal:
 
 ```js
-[|@ item : items|]
+[|@ item : context.items|]
 [|item|]
 [|end@|]
 ```
 
 ```js
-[|@ item : items|]
+[|@ item : context.items|]
 [|local.item|]
 [|end@|]
 ```
@@ -120,7 +122,7 @@ So, the following blocks are equal:
 This conversion only applies to loop iterators. This:
 
 ```js
-[|@ item : items|]
+[|@ item : context.items|]
 [|local.item|]
 [|end@|]
 
@@ -130,7 +132,7 @@ This conversion only applies to loop iterators. This:
 ...will actually be:
 
 ```js
-[|@ item : items|]
+[|@ item : context.items|]
 [|local.item|]
 [|end@|]
 
@@ -214,3 +216,13 @@ In the above example, you can see how the `local` object changes.
 ## Remarks
 
 You should always use the `local` object when defining local variables. However, you may also use the `context` object if you need to.
+
+Just like `context`, `local` can be used as a normal JavaScript object. The following code will run just fine.
+
+```js
+[|# local.items = [0, 1, 2] |]
+
+[|@ item : local.items |]
+    [|item|]
+[|end@|]
+```
