@@ -209,6 +209,8 @@ Local: {"x":"Hello"}
 Local: {"x":"Hello"}
 ```
 
+In the above example, you can see how the `local` object changes.
+
 ## Remarks
 
-You should always use the `local` object when defining local variables. You may also use the `context` object if you need to.
+You should always use the `local` object when defining local variables. However, you may also use the `context` object if you need to.
