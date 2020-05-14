@@ -8,6 +8,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Context](https://github.com/UnexomWid/eryn/wiki/Context)
 
+&nbsp;&nbsp;&nbsp;&nbsp;[Local](https://github.com/UnexomWid/eryn/wiki/Local)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Templates](https://github.com/UnexomWid/eryn/wiki/Templates)
 
 ### Functions
