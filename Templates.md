@@ -29,15 +29,9 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 ### Code execution
 
-Normal templates offer great flexibility, as they can contain almost **any** JavaScript code (with some exceptions). However, they can also be dangerous if not written properly. See [Security Concerns](https://github.com/UnexomWid/eryn/wiki/Security-Concerns) for more info.
+The execution of the blocks of code is done using the `eval` function through a bridge.
 
-The execution of the blocks of code is done using a function similar to `eval`, with some differences:
-
-- unlike `eval`, it does not allow the block of code to access the current lexical scope, and therefore also does not allow to access the [module scope](https://nodejs.org/api/modules.html#modules_the_module_scope), meaning that pseudo-globals such as `require` will not be available
-
-- the block of code can access the [global scope](https://nodejs.org/api/globals.html). Function and `var` declarations in the code will be added to the [global](https://nodejs.org/api/globals.html#globals_global) object. Variable declarations made using `let` and `const` will be visible globally, but will not be added to the [global](https://nodejs.org/api/globals.html#globals_global) object
-
-- the value of `this` is [global](https://nodejs.org/api/globals.html#globals_global) within the block of code
+Because of this, normal templates offer great flexibility, as they can contain almost **any** JavaScript code. However, they can also be dangerous if not written properly. See [Security Concerns](https://github.com/UnexomWid/eryn/wiki/Security-Concerns) for more info.
 
 ## Example
 
