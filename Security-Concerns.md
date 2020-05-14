@@ -25,7 +25,7 @@ Consider the following example:
 This simply runs the block of code, and renders the result. Therefore, something like this can be done:
 
 ```js
-[| var x = 5 |]
+[| x = 5 |]
 The number is [|x|].
 [| x = undefined |]
 ```
@@ -33,7 +33,7 @@ The number is [|x|].
 ...which will be rendered as:
 
 ```js
-
+5
 The number is 5.
 ```
 
