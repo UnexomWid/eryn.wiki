@@ -123,7 +123,7 @@ This conversion only applies to loop iterators. This:
 
 ```js
 [|@ item : context.items|]
-[|local.item|]
+[|item|]
 [|end@|]
 
 [|item|]
