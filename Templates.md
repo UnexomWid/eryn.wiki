@@ -26,7 +26,7 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 - if the result is either of type `Array` or `Object`, it is automatically stringified and rendered as a `String`
 
-- if the result is either of type `Buffer`, the raw binary data is rendered
+- if the result is of type `Buffer`, the raw binary data is rendered
 
 - if the result is either `null` or `undefined`, nothing will be rendered
 
