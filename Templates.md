@@ -16,7 +16,7 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 - Number
 - Array
 - Object
-- Buffer
+- Buffer <sup>since 0.2.0</sup>
 - null
 - undefined
 
@@ -26,7 +26,7 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 - if the result is either of type `Array` or `Object`, it is automatically stringified and rendered as a `String`
 
-- if the result is of type `Buffer`, the raw binary data is rendered
+- <sup>since 0.2.0</sup> if the result is of type `Buffer`, the raw binary data is rendered
 
 - if the result is either `null` or `undefined`, nothing will be rendered
 
