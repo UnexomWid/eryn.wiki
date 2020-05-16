@@ -211,8 +211,16 @@ A template that acts like a `forEach` statement.
 body
 [|end@|]
 ```
+<sub>since 0.2.0</sub>
+```js
+[|@ iterator : array ~|]
+body
+[|end@|]
+```
 
 The body will be rendered for each element of the array. During each iteration, the current element is stored in the variable with the name specified by the iterator.
+
+If the loop contains a reverse marker (`~`) at the end, all elements/properties will be iterated over in reverse order. <sup>since 0.2.0</sup>
 
 ## Remarks
 
