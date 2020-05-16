@@ -175,8 +175,6 @@ In general, you need to be careful about these things:
 
 - `componentSeparator`: should not appear anywhere in the component path
 
-- `componentSelf`: should not appear anywhere in the component context
-
 - `conditionalEnd`: should not begin with `conditionalStart` (as the conditional start is checked first, so a template will always be marked as a conditional template start in this case)
 
 - `invertedConditionalEnd`: should not begin with `invertedConditionalStart` (as the inverted conditional start is checked first, so a template will always be marked as an inverted conditional template start in this case)
