@@ -407,7 +407,7 @@ This is a component with no content or context.
 
 # Comment Template <sup>since 0.2.0</sup>
 
-A template that contains a comment, which will be ignored by the compiler
+A template that contains a comment, which is ignored by the compiler
 
 ## Syntax
 
