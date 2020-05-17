@@ -411,7 +411,7 @@ A template that contains a comment, which will be ignored by the compiler
 
 ## Syntax
 
-```js
+```
 [|// comment_here|]
 
 [|// multiline
@@ -424,7 +424,7 @@ Comment templates are ignored by the compiler. Therefore, they won't have any im
 
 This:
 
-```js
+```
 Hello, [|// this is a comment|]
 World
 
@@ -435,7 +435,7 @@ comment
 
 ...will be rendered as:
 
-```js
+```
 Hello,
 World
 
