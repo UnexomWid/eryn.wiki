@@ -34,6 +34,7 @@ Below is a list of all available options.
 |      templateEscape      |  char  |    \\   | The character which escapes a `templateEnd` marker                                                                                                                                                                                                                                                                                                                                                           |
 |       templateStart      | string |   [\|   | The string which marks the start of a template                                                                                                                                                                                                                                                                                                                                                               |
 |        templateEnd       | string |   \|]   | The string which marks the end of a template                                                                                                                                                                                                                                                                                                                                                                 |
+|      commentTemplate     | string |    //   | The string which marks the template as a comment template                                                                                                                                                                                                                                                                                                                                                    |
 |       voidTemplate       | string |    #    | The string which marks the template as a void template                                                                                                                                                                                                                                                                                                                                                       |
 |     conditionalStart     | string |    ?    | The string which marks the template as a conditional template start (like `if`)                                                                                                                                                                                                                                                                                                                              |
 |      conditionalEnd      | string |   end?  | The string which marks the template as a conditional template end (like `endif`)                                                                                                                                                                                                                                                                                                                             |
@@ -164,6 +165,16 @@ The escape will be done as follows:
 > ```
 >
 > ...will still lead to problems.
+
+The escape character can be used in all template types in order to escape `templateEnd`:
+
+- Normal / Comment / Void templates
+
+- Conditional / Inverted Conditional templates
+
+- Loop templates (the array part)
+
+- Component templates
 
 ## Syntax Tips
 
