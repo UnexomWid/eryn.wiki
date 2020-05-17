@@ -418,7 +418,7 @@ A template that contains a comment, which will be ignored by the compiler
 comment|]
 ```
 
-Comment templates are ignored by the compiler. Therefore, they won't have any impact on the rendering process, as they don't appear in the compiled bytes.
+Comment templates are ignored by the compiler, and don't appear in the compiled output. Therefore, they won't have any impact on the rendering process.
 
 ## Example
 
