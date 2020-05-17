@@ -404,3 +404,39 @@ This is the content. It can see the context: {"text":"World","size":32}
 
 This is a component with no content or context.
 ```
+
+# Comment Template <sup>since 0.2.0</sup>
+
+A template that contains a comment, which will be ignored by the compiler
+
+## Syntax
+
+```js
+[|// comment_here|]
+
+[|// multiline
+comment|]
+```
+
+Comment templates are ignored by the compiler. Therefore, they won't have any impact on the render time, as they don't appear in the compiled bytes.
+
+## Example
+
+This:
+
+```js
+Hello, [|// this is a comment|]
+World
+
+[|// this is a multiline
+comment
+|]
+```
+
+...will be rendered as:
+
+```js
+Hello,
+World
+
+```
