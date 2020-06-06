@@ -40,7 +40,7 @@ The number is [|local.x|].
 The number is 5.
 ```
 
-While this allows you to do many things, it's evident that it can be dangerous.
+While this allows you to do many things, you should be careful.
 
 ## Example 1
 
@@ -56,13 +56,13 @@ If `text` is a string equal to `while(true) x.push(0);`, here's what will be ren
 while(true) x.push(0);
 ```
 
-The text will be rendered as a string, and **will not be executed**. The only code that will be executed is `context.text`.
+The text will be rendered as a string, and **will not be executed**. The only code that will be executed is `context.text`, which is the one written in the template.
 
-Therefore, this won't affect the renderer. Though, if the string ends up in something like an HTML or JavaScript file, where it may be executed in the future, you **should** sanitize the input before passing it to the renderer.
+Therefore, this won't affect the renderer and is **safe**. Though, if the string ends up in something like an HTML or JavaScript file, where it may be executed in the future, you **should** sanitize the input before passing it to the renderer.
 
 ## Example 2
 
-Let's consider this template instead:
+Consider this template instead:
 
 ```js
 [|eval(context.text)|]
