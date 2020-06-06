@@ -29,9 +29,9 @@ Consider the following example:
 This simply runs the block of code, and renders the result. Therefore, something like this can be done:
 
 ```js
-[|# x = 5 |]
-The number is [|x|].
-[| x = undefined |]
+[|# local.x = 5 |]
+The number is [|local.x|].
+[| local.x = undefined |]
 ```
 
 ...which will be rendered as:
