@@ -42,7 +42,7 @@ The number is 5.
 
 While this allows you to do many things, you should be careful.
 
-## Example 1
+## Example 1 - Safe
 
 Consider this template:
 
@@ -60,7 +60,7 @@ The text will be rendered as a string, and **will not be executed**. The only co
 
 Therefore, this won't affect the renderer and is **safe**. Though, if the string ends up in something like an HTML or JavaScript file, where it may be executed in the future, you **should** sanitize the input before passing it to the renderer.
 
-## Example 2
+## Example 2 - Unsafe
 
 Consider this template instead:
 
