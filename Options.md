@@ -189,10 +189,10 @@ In general, you need to be careful about these things:
 
 - `conditionalEnd`: should not begin with `conditionalStart` (as the conditional start is checked first, so a template will always be marked as a conditional template start in this case)
 
-- `invertedConditionalEnd`: should not begin with `invertedConditionalStart` (as the inverted conditional start is checked first, so a template will always be marked as an inverted conditional template start in this case)
+- `invertedConditionalEnd`: should not begin with `invertedConditionalStart` (as the inverted conditional start is checked first, so a template will always be marked as an inverted conditional template start in this case) <sup>since 0.2.0</sup>
 
 - `loopEnd`: should not begin with `loopStart` (as the loop start is checked first, so a template will always be marked as a loop template start in this case)
 
 - `componentEnd`: should not begin with `componentStart` (as the component start is checked first, so a template will always be marked as a component template start in this case)
 
-- `commentTemplateEnd`: should not be equal to `templateEnd`
+- `commentTemplateEnd`: should not be equal to `templateEnd` <sup>since 0.2.0</sup>
