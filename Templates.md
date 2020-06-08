@@ -420,7 +420,7 @@ comment //|]
 
 Comment templates are ignored by the compiler, and don't appear in the compiled output. Therefore, they won't have any impact on the rendering process.
 
-Unlike other template types, comment templates don't end with `templateEnd` (`|]`). Instead, they end with `commentTemplateEnd` (`//|]`). See [here](https://github.com/UnexomWid/eryn/issues/18) why.
+Unlike other template types, comment templates don't end with `templateEnd` (default: `|]`). Instead, they end with `commentTemplateEnd` (default: `//|]`). See [here](https://github.com/UnexomWid/eryn/issues/18) why.
 
 ## Example
 
