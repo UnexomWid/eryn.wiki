@@ -195,4 +195,4 @@ In general, you need to be careful about these things:
 
 - `componentEnd`: should not begin with `componentStart` (as the component start is checked first, so a template will always be marked as a component template start in this case)
 
-- `commentTemplateEnd`: shouldn't be equal to `templateEnd`
+- `commentTemplateEnd`: should not be equal to `templateEnd`
