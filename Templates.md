@@ -412,25 +412,27 @@ A template that contains a comment, which is ignored by the compiler.
 ## Syntax
 
 ```
-[|// comment_here|]
+[|// comment_here //|]
 
 [|// multiline
-comment|]
+comment //|]
 ```
 
 Comment templates are ignored by the compiler, and don't appear in the compiled output. Therefore, they won't have any impact on the rendering process.
+
+Unlike other template types, comment templates don't end with `templateEnd` (`|]`). Instead, they end with `commentTemplateEnd` (`//|]`). See [here](https://github.com/UnexomWid/eryn/issues/18) why.
 
 ## Example
 
 This:
 
 ```
-Hello, [|// this is a comment|]
+Hello, [|// this is a comment //|]
 World
 
 [|// this is a multiline
 comment
-|]
+//|]
 ```
 
 ...will be rendered as:
