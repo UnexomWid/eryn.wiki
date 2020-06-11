@@ -4,7 +4,7 @@ If you know what you're doing, **eryn** is safe for the most part.
 
 All template types use JavaScript blocks of code in order to provide flexibility. However, this can backfire if you are not careful.
 
-The only code that will be executed by the renderer is the one that you write in the templates. Code execution is present in:
+The only code that will be executed by the renderer is the one that **you** write in the templates. Code execution is present in:
 
 - **normal templates** (and all derivatives)
 
