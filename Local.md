@@ -82,7 +82,7 @@ This:
 ```js
 [|@ item : context.items|]
 [|item|]
-[|end@|]
+[|end|]
 ```
 
 ...will be rendered as:
@@ -110,13 +110,13 @@ So, the following blocks are equal:
 ```js
 [|@ item : context.items|]
 [|item|]
-[|end@|]
+[|end|]
 ```
 
 ```js
 [|@ item : context.items|]
 [|local.item|]
-[|end@|]
+[|end|]
 ```
 
 This conversion only applies to loop iterators. This:
@@ -124,7 +124,7 @@ This conversion only applies to loop iterators. This:
 ```js
 [|@ item : context.items|]
 [|item|]
-[|end@|]
+[|end|]
 
 [|item|]
 ```
@@ -134,7 +134,7 @@ This conversion only applies to loop iterators. This:
 ```js
 [|@ item : context.items|]
 [|local.item|]
-[|end@|]
+[|end|]
 
 [|item|]
 ```
@@ -152,10 +152,10 @@ Local: [| local |]
         ====
         Local: [| local |]
         ====
-    [|end@|]
+    [|end|]
     Local: [| local |]
     ----
-[|end@|]
+[|end|]
 Local: [| local |]
 ```
 
@@ -224,5 +224,5 @@ Just like `context`, `local` can be used as a normal JavaScript object. The foll
 
 [|@ item : local.items |]
     [|item|]
-[|end@|]
+[|end|]
 ```
