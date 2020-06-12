@@ -124,7 +124,7 @@ A template that acts like an `if` statement.
 ```js
 [|? expression|]
 body
-[|end?|]
+[|end|]
 ```
 
 Just like normal templates, conditional templates also support JavaScript blocks of code. In this case, the block of code (expression) is executed, and the result is converted to a boolean value. The `body` will be only rendered if the result is `true`.
@@ -133,9 +133,9 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 - the body can contain anything, including other templates
 
-- if the conditional template isn't closed with an end template (in this case `[|end?|]`), an exception will be thrown
+- if the conditional template isn't closed with a body end (`[|end|]`), an exception will be thrown
 
-- if a template starts with `end?` but also contains other non-whitespace characters (e.g. the template `[|end? stuff|]`), an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+- if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 ## Example
 
@@ -158,13 +158,13 @@ This:
 ```js
 [|? context.renderGreeting|]
 Hello, [|context.name|].
-[|end?|]
+[|end|]
 [|? context.showTitle|]
 Title goes here.
-[|end?|]
+[|end|]
 [|? context.randomObject.nums.length >= 4|]
 The length is >= 4.
-[|end?|]
+[|end|]
 ```
 
 ...will be rendered as:
@@ -187,7 +187,7 @@ Like a conditional template, except that it negates the expression.
 ```js
 [|! expression|]
 body
-[|end!|]
+[|end|]
 ```
 
 The `body` will be only rendered if the result is `false`.
@@ -196,9 +196,9 @@ The `body` will be only rendered if the result is `false`.
 
 - the body can contain anything, including other templates
 
-- if the inverted conditional template isn't closed with an end template (in this case `[|end!|]`), an exception will be thrown
+- if the inverted conditional template isn't closed with a body end (`[|end|]`), an exception will be thrown
 
-- if a template starts with `end!` but also contains other non-whitespace characters (e.g. the template `[|end! stuff|]`), an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+- if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 # Loop Template
 
@@ -209,13 +209,13 @@ A template that acts like a `forEach` statement.
 ```js
 [|@ iterator : array|]
 body
-[|end@|]
+[|end|]
 ```
 <sub>since 0.2.0</sub>
 ```js
 [|@ iterator : array ~|]
 body
-[|end@|]
+[|end|]
 ```
 
 The body will be rendered for each element of the array. During each iteration, the current element is stored in the variable with the name specified by the iterator.
@@ -232,9 +232,9 @@ If the loop contains a reverse marker (`~`) at the end, all elements/properties 
 
 - the iterator will be stored in the `local` object (see [here](https://github.com/UnexomWid/eryn/wiki/Local)) <sup>since 0.2.0</sup>
 
-- just like conditional templates, loop templates need to be closed with an end template (in this case `[|end@|]`). Not closing the template will result in an exception being thrown
+- just like conditional templates, loop templates need to be closed with a body end (`[|end|]`). Not closing the template will result in an exception being thrown
 
-- if a template starts with `end@` but also contains other non-whitespace characters (e.g. the template `[|end@ stuff|]`), an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+- if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 ## Example
 
@@ -264,7 +264,7 @@ This:
 ```js
 [|@ user : context.users|]
 My name is [|user.name|] and I am [|user.age|] years old.
-[|end@|]
+[|end|]
 ```
 
 will be rendered as:
@@ -286,7 +286,7 @@ Renders the contents of another file, with optional context and content.
 ```js
 [|% comp_path|]
 content
-[|/|]
+[|end|]
 ```
 
 ```js
@@ -296,7 +296,7 @@ content
 ```js
 [|% comp_path : context|]
 content
-[|/|]
+[|end|]
 ```
 
 ```js
@@ -343,13 +343,13 @@ The content of a component can be accessed with a normal template, by using the 
 
 - the `content` keyword inside the `content` refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
 
-- just like conditional and loop templates, **regular** component templates need to be closed with an end template (in this case `[|/|]`). Not closing the template will result in an exception being thrown
+- just like conditional and loop templates, **regular** component templates need to be closed with a body end (`[|end|]`). Not closing the template will result in an exception being thrown
 
-- evidently, **self-closing** component templates must not to be closed with an end template. Doing so may result in an exception being thrown
+- evidently, **self-closing** component templates must not to be closed with a body end. Doing so may result in an exception being thrown
 
 - `local` objects will not be shared with any components (see [here](https://github.com/UnexomWid/eryn/wiki/Local)) <sup>since 0.2.0</sup>
 
-- if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|/ stuff|]`), it is an exception will be thrown. A template end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
+- if a template starts with `/` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), it is an exception will be thrown. A body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
 ## Example
 
@@ -370,10 +370,10 @@ This:
 Here are the components:
 [|% comp.eryn : context.title|]
 This is the content. It can see the context: [|context|]
-[|/|]
+[|end|]
 [|% comp.eryn : {text: "World", size: 32}|]
 This is the content. It can see the context: [|context|]
-[|/|]
+[|end|]
 [|% comp2.eryn /|]
 ```
 
