@@ -213,6 +213,24 @@ Local: {"x":"Hello"}
 
 In the above example, you can see how the `local` object changes.
 
+If the iterator name contains dots, it's still stored at the root of the `local` object. Here's an example:
+
+```js
+[|# local.x = {} |]
+
+[|@ x.iterator : context.array |]
+    [|x.iterator|]
+[|end|]
+```
+
+Here's what the `local` object looks like inside the loop:
+
+```
+{ "x": {}, "x.iterator": ... }
+```
+
+You can see that it's not a property named `iterator` inside of `x`, but a root property instead.
+
 ## Remarks
 
 You should always use the `local` object when defining local variables. However, you may also use the `context` object if you need to.
