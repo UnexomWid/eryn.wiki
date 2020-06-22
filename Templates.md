@@ -232,9 +232,11 @@ If the loop contains a reverse marker (`~`) at the end, all elements/properties 
 
 - the iterator will be stored in the `local` object (see [here](https://github.com/UnexomWid/eryn/wiki/Local)) <sup>since 0.2.0</sup>
 
-- if the `local` object is modified inside the body, the changes will not always persist (see [#23](https://github.com/UnexomWid/eryn/issues/23)). A shallow copy of the object is made before entering the loop, and is restored at the end of the loop (and at the end of each iteration, in order to instantiate the iterator again). If you want to make sure that those changes will never persist, use the `enableDeepCloning` option. This way, any modifications done to the `local` object inside the loop body will have **no effect** outside of the body
+- if the `local` object is modified inside the body, the changes will not always persist (see [#23](https://github.com/UnexomWid/eryn/issues/23)). A shallow copy of the object is made before entering the loop, and is restored at the end of the loop (and at the end of each iteration, in order to instantiate the iterator again). If you want to make sure that those changes will never persist, use the `enableDeepCloning` option. This way, any modifications done to the `local` object inside the loop body will have **no effect** outside of the body <sup>since 0.2.0</sup>
 
-- modifying the iterator inside the body is not guaranteed to also modify the original element. If you want to make sure that modifying the iterator won't have **any** effect on the original element, use the `cloneIterators` and `enableDeepCloning` options
+- modifying the iterator inside the body is not guaranteed to also modify the original element. If you want to make sure that modifying the iterator won't have **any** effect on the original element, use the `cloneIterators` and `enableDeepCloning` options <sup>since 0.2.0</sup>
+
+- the `context` object will not be backed up, unlike the `local` object. Therefore, any modifications done to it will persist even after the loop body
 
 - just like conditional templates, loop templates need to be closed with a body end (`[|end|]`). Not closing the template will result in an exception being thrown
 
