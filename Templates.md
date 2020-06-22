@@ -232,6 +232,8 @@ If the loop contains a reverse marker (`~`) at the end, all elements/properties 
 
 - the iterator will be stored in the `local` object (see [here](https://github.com/UnexomWid/eryn/wiki/Local)) <sup>since 0.2.0</sup>
 
+- if the `local` object is modified inside the body, the changes will not always persist (see [#23](https://github.com/UnexomWid/eryn/issues/23)). A shallow copy of the object is made before entering the loop, and is restored at the end of the loop (and at the end of each iteration, in order to instantiate the iterator again). If you want to make sure that those changes will never persist, use the `enableDeepCloning` option. This way, any modifications done to the `local` object inside the loop body will have **no effect** outside of the body.
+
 - just like conditional templates, loop templates need to be closed with a body end (`[|end|]`). Not closing the template will result in an exception being thrown
 
 - if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
