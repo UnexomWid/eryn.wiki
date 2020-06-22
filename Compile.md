@@ -78,4 +78,4 @@ eryn.compileDir("/path/to/dir", [ "components/", "!*/", "*.eryn" ]);
 
 If an error occurs while compiling a file, it will be printed on the screen, but no exception will be thrown.
 
-<sup>`since 0.2.0`</sup> This behavior can be changed with the `throwOnCompileDirError` option, which is `false` by default.
+This behavior can be changed with the `throwOnCompileDirError` option, which is `false` by default. <sup>since 0.2.0</sup>
