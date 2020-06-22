@@ -345,7 +345,7 @@ The content of a component can be accessed with a normal template, by using the 
 
 - the `content` only makes sense when talking about **regular components**. Self-closing components, as well as files rendered using the `render` function, have no content
 
-- the `context` object inside the `content` refers to the **component** context
+- the `context` object inside the `content` refers to the **parent** context
 
 - the `content` keyword inside the `content` refers to the **parent** content, **NOT** the component content (as that would result in an infinite loop)
 
