@@ -311,7 +311,7 @@ content
 
 There are 2 types of component templates:
 
-- **regular**: has content, and must be closed with `[|/|]`
+- **regular**: has content, and must be closed with `[|end|]`
 
 - **self-closed**: doesn't have content
 
