@@ -80,9 +80,9 @@ Loop iterators are stored in the `local` object. Consider the following context:
 This:
 
 ```js
-[|@ item : context.items|]
-[|item|]
-[|end|]
+[|@ item : context.items |]
+[| item |]
+[| end |]
 ```
 
 ...will be rendered as:
@@ -96,47 +96,47 @@ This:
 Here, `item` is actually part of the `local` object. Behind the scenes, the compiler converts:
 
 ```js
-[|item|]
+[| item |]
 ```
 
 ...to:
 
 ```js
-[|local.item|]
+[| local["item"] |]
 ```
 
 So, the following blocks are equal:
 
 ```js
-[|@ item : context.items|]
-[|item|]
-[|end|]
+[|@ item : context.items |]
+[| item |]
+[| end |]
 ```
 
 ```js
-[|@ item : context.items|]
-[|local.item|]
-[|end|]
+[|@ item : context.items |]
+[| local["item"] |]
+[| end |]
 ```
 
 This conversion only applies to loop iterators. This:
 
 ```js
-[|@ item : context.items|]
-[|item|]
-[|end|]
+[|@ item : context.items |]
+[| item |]
+[| end |]
 
-[|item|]
+[| item |]
 ```
 
 ...will actually be:
 
 ```js
-[|@ item : context.items|]
-[|local.item|]
-[|end|]
+[|@ item : context.items |]
+[| local["item"] |]
+[| end|]
 
-[|item|]
+[| item |]
 ```
 
 If you have nested loops with iterators that share the same name, you won't be able to see the iterator in the parent loop. This:
