@@ -80,7 +80,7 @@ If an error occurs while compiling a file, it will be printed on the screen, but
 
 This behavior can be changed with the `throwOnCompileDirError` option, which is `false` by default. <sup>since 0.2.0</sup>
 
-# Compiling strings
+# Compiling Strings <sup>since 0.2.0</sup>
 
 It is also possible to compile strings. Here's the syntax:
 
