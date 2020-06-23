@@ -17,3 +17,19 @@ The first argument is the file path, while the second argument is the `context` 
 If you don't pass anything for the second argument, it will default to `{}`.
 
 The `render` function returns a `Buffer` containing the rendered data. It returns a buffer instead of a string because the compiler and renderer were purposely designed to work with raw binary data. This means that **eryn** can be also be used with binary files (or any type of files, really), so the engine is not limited to just server-side rendering.
+
+# Rendering a string <sup>since 0.2.0</sup>
+
+You can render a string like this:
+
+```js
+eryn.renderString("alias", {...});
+```
+
+Please note that the string **must** first be compiled with the `compileString` function. It's not possible to directly render a string without first compiling it.
+
+```js
+eryn.compileString("testAlias", "Here's the context: [| context |]");
+
+var data = eryn.renderString("testAlias", { test: "value" });
+```
