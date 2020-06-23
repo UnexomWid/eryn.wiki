@@ -79,3 +79,25 @@ eryn.compileDir("/path/to/dir", [ "components/", "!*/", "*.eryn" ]);
 If an error occurs while compiling a file, it will be printed on the screen, but no exception will be thrown.
 
 This behavior can be changed with the `throwOnCompileDirError` option, which is `false` by default. <sup>since 0.2.0</sup>
+
+# Compiling strings
+
+It is also possible to compile strings. Here's the syntax:
+
+```js
+eryn.compileString("alias", "content goes here");
+```
+
+These strings can be rendered using the `renderString` function. Please note that, unlike normal files, strings **must** be compiled before being rendered.
+
+```js
+eryn.compileString("testString", "Hello, [| context.name |]");
+
+var data = eryn.renderString("testString", { name: "Tyler" });
+```
+
+Directly rendering a string containing **eryn** templates will not work.
+
+If the string contains component templates, the component path will actually be an alias of a cache entry. If that entry isn't present in the cache, an exception will be thrown.
+
+It's recommended to only use other string aliases as components, because using other files might be more difficult (i.e. you have to provide the exact full path that was used when it was compiled).
