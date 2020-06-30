@@ -10,12 +10,12 @@ If a prebuild is available for your platform, you're good to go. If not, see bel
 
 ## Prebuilds
 
-|                    OS                   | Arch |                  Compiler                 |  Node  |
-|:---------------------------------------:|:----:|:-----------------------------------------:|:------:|
-|  Windows 10.0.18362 (SDK 10.0.17763.0)  | ia32 |             MSVC 19.26.28806.0            | 13.0.0 |
-|  Windows 10.0.18362 (SDK 10.0.17763.0)  |  x64 |             MSVC 19.26.28806.0            | 13.0.0 |
-| Fedora 32 (Linux 5.6.8-300.fc32.x86_64) | ia32 | GCC 10.0.1 20200328 (Red Hat 10.0.1-0.11) | 14.0.0 |
-| Fedora 32 (Linux 5.6.8-300.fc32.x86_64) |  x64 | GCC 10.0.1 20200328 (Red Hat 10.0.1-0.11) | 14.0.0 |
+|                   OS                  | Arch |          Compiler          |  Node  |
+|:-------------------------------------:|:----:|:--------------------------:|:------:|
+| Windows 10.0.18362 (SDK 10.0.17763.0) | ia32 | MSVC 19.26.28806.0         | 13.0.0 |
+| Windows 10.0.18362 (SDK 10.0.17763.0) | x64  | MSVC 19.26.28806.0         | 13.0.0 |
+| Debian 10.4 (Linux 4.19.0-9-amd64)    | ia32 | GCC 8.3.0 (Debian 8.3.0-6) | 14.0.0 |
+| Debian 10.4 (Linux 4.19.0-9-amd64)    | x64  | GCC 8.3.0 (Debian 8.3.0-6) | 14.0.0 |
 
 ## Compiling the package
 
