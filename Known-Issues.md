@@ -2,6 +2,14 @@ This is a list of known issues, ordered by the versions. Please read this before
 
 If an issue is not marked as fixed, it persists across all newer versions (starting with the version that mentions the issue).
 
+#### 0.2.2
+
+- [[#29](https://github.com/UnexomWid/eryn/pull/29)] Express engine render path replaces `/` with `\` on Windows, leading to cache misses
+    * [[4edc4a5](https://github.com/UnexomWid/eryn/pull/29/commits/4edc4a5484e0ac20cc2c82db6f608acf5010646d)] Fixed in 0.2.3
+
+- [[#28](https://github.com/UnexomWid/eryn/issues/28)] path relativity is not correctly determined on Windows
+    * [[375d54d](https://github.com/UnexomWid/eryn/commit/79fa2efc40fe7b199c4e6d386f33b5f3f7e7d64f)] Fixed in 0.2.3
+
 #### 0.2.0
 
 - [[#20](https://github.com/UnexomWid/eryn/issues/20)] the `local` and `context` objects cannot have their references modified (i.e. directly assigning to either of those will not work)
