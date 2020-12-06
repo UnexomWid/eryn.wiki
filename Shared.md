@@ -67,9 +67,9 @@ The `shared` object is usable in any components and subcomponents.
 ```js
 This is the parent.
 
-[|% comp.eryn |]
-    [| shared.user.name|]
-[|end|]
+[|% comp.eryn /|]
+
+[| shared.user.newProp |]
 ```
 
 **comp.eryn**
@@ -77,7 +77,9 @@ This is the parent.
 ```js
 This is the component.
 
-[|content|]
+[|shared.user.name|]
+
+[|# shared.user.newProp = "new property" |]
 ```
 
 Result:
@@ -88,6 +90,8 @@ This is the parent.
 This is the component.
 
 Tyler
+
+new property
 ```
 
 ## Remarks
