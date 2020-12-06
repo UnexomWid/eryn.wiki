@@ -12,6 +12,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Local](https://github.com/UnexomWid/eryn/wiki/Local)
 
+&nbsp;&nbsp;&nbsp;&nbsp;[Shared](https://github.com/UnexomWid/eryn/wiki/Shared)
+
 ### Functions
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Compile](https://github.com/UnexomWid/eryn/wiki/Compile)
