@@ -1,4 +1,4 @@
-# Shared Object <sup>since 0.2.4</sup>
+# Shared Object <sup>since 0.2.5</sup>
 
 A `shared` object is an object used to store global data that persists through all files/strings.
 
