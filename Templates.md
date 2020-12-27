@@ -141,7 +141,7 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 `Else conditional` templates are like `else if`, while `else` templates are like `else`. They are both optional.
 
-The conditional template can be extended with else (conditional) templates. An else conditional template will have its body rendered only if the expression is true, and all previous else conditional templates have expressions that were evaluated to `false`. The else template is similar, but it doesn't have an expression.
+The conditional template can be extended with else (conditional) templates. An else conditional template will have its body rendered only if the expression is evaluated `true`, and all previous else conditional templates have expressions that were evaluated to `false`. The else template is similar, but it doesn't have an expression.
 
 When using else templates, the body end (`[|end|]`) should be placed after the final else (conditional) template.
 
