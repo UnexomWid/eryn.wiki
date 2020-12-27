@@ -220,6 +220,8 @@ The `body` will be only rendered if the result is `false`.
 
 ## Remarks
 
+- the inverted conditional template can also be extended with `else conditional` and `else` templates. However, there is no `else inverted conditional`
+
 - the body can contain anything, including other templates
 
 - if the inverted conditional template isn't closed with a body end (`[|end|]`), an exception will be thrown
