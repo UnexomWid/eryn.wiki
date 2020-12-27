@@ -137,7 +137,7 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 - if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
-## Else Conditional Template <sup>since 0.2.5</sup>
+## Else Conditional Template <sup>since 0.2.6</sup>
 
 `Else conditional` templates are like `else if`, while `else` templates are like `else`. They are both optional.
 
