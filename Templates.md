@@ -137,6 +137,32 @@ Just like normal templates, conditional templates also support JavaScript blocks
 
 - if a template starts with `end` but also contains other non-whitespace characters (e.g. the template `[|end stuff|]`), an exception will be thrown. A template body end must only contain the end marker, and may also contain whitespace characters (i.e. `\r`, `\n`, `\t` and space)
 
+## Else Conditional Template <sup>since 0.2.5</sup>
+
+`Else conditional` templates are like `else if`, while `else` templates are like `else`. They are both optional.
+
+The conditional template can be extended with else (conditional) templates. An else conditional template will have its body rendered only if the expression is true, and all previous else conditional templates have expressions that were evaluated to `false`. The else template is similar, but it doesn't have an expression.
+
+When using else templates, the body end (`[|end|]`) should be placed after the final else (conditional) template.
+
+All else (conditional) templates are optional. However, if an else template is included, it must be the last and it must also be ended with the body end (`[|end|]`).
+
+### Syntax example
+
+```js
+[|? expression|]
+body
+[|:? expression1|]
+else if 1
+[|:? expression2|]
+else if 2
+[|:|]
+else
+[|end|]
+```
+
+>The templates marked with `:?` act like `else if`, while the template marked with `:` acts like `else`. Note how the body end (`[|end|]`) is written after the else template.
+
 ## Example
 
 Consider the following context:
