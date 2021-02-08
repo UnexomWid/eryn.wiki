@@ -14,6 +14,9 @@ If an issue is not marked as fixed, it persists across all newer versions (start
 
 - [[#20](https://github.com/UnexomWid/eryn/issues/20)] the `local` and `context` objects cannot have their references modified (i.e. directly assigning to either of those will not work)
 
+- [[#38]((https://github.com/UnexomWid/eryn/issues/38)] very rarely, the process crashes with the SIGSEGV signal when the user uses loops
+    * [[802033f](https://github.com/UnexomWid/eryn/commit/802033fc4c3604f74ede8830da78729725ff4497)] Fixed in 0.2.7
+
 #### 0.1.0
 
 - [[#3](https://github.com/UnexomWid/eryn/issues/3)] the `render` function segfaults if the output size is 0 (e.g. when the file only contains a conditional template which is false). This results in a crash
