@@ -23,3 +23,6 @@ If an issue is not marked as fixed, it persists across all newer versions (start
     * [[e0f8ace](https://github.com/UnexomWid/eryn/commit/e0f8acebb5c8f5358f2d202d097a5fcc372af3d6)] Fixed in 0.2.0
 
 - [[#4](https://github.com/UnexomWid/eryn/issues/4)] the expression `{}` in a conditional template will be evaluated as `false` instead of `true`
+
+- [[#39](https://github.com/UnexomWid/eryn/issues/39)] a segfault occurs when a template escape character is used in a context-less component
+    * [[1cd7739](https://github.com/UnexomWid/eryn/commit/ee0293cbecc7d9e70a160de0f6f5065ffb011858)] Fixed in 0.2.7
