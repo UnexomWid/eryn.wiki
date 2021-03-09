@@ -1,6 +1,6 @@
 # Security Concerns
 
-If you know what you're doing, **eryn** is safe for the most part.
+If you know what you're doing, **eryn** is **safe**.
 
 All template types use JavaScript blocks of code in order to provide flexibility. However, this can backfire if you are not careful.
 
