@@ -31,7 +31,6 @@ This simply runs the block of code, and renders the result. Therefore, something
 ```js
 [|# local.x = 5 |]
 The number is [|local.x|].
-[| local.x = undefined |]
 ```
 
 ...which will be rendered as:
