@@ -30,6 +30,14 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 
 - if the result is either `null` or `undefined`, nothing will be rendered
 
+- if the template contains an object expression (i.e. {...}), eryn will automatically surround it with parentheses. This is because
+the evaluation function will treat it as a block if those parentheses are missing. This is only done if the first character of the
+template content is `{`.
+
+- if you want to use a block within the template content, you need to start the content with that block, and you don't want the
+first `{` character to be treated as an object expression, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}).
+This way, the content won't start with `{` and eryn won't change your code.
+
 ### Code execution
 
 The execution of the blocks of code is done using the `eval` function through a bridge.
