@@ -2,6 +2,8 @@
 
 A `context` object is an object that contains properties which are used to render a file.
 
+<sup>since 0.2.8</sup>The context can now be of any type. It's no longer required to be an object.
+
 The context is passed to the `render` function as the second argument, after the `path`.
 
 ## Examples
