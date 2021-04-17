@@ -38,6 +38,8 @@ template content is `{` <sup>since 0.2.8</sup>
 first `{` character to be treated as an object expression, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}`).
 This way, the content won't start with `{` and eryn won't change your code <sup>since 0.2.8</sup>
 
+- the last two remarks apply to **ALL** template types <sup>since 0.2.8</sup>
+
 ### Code execution
 
 The execution of the blocks of code is done using the `eval` function through a bridge.
