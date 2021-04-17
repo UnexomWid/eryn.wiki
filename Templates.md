@@ -35,7 +35,7 @@ the evaluation function will treat it as a block if those parentheses are missin
 template content is `{`.
 
 - if you want to use a block within the template content, you need to start the content with that block, and you don't want the
-first `{` character to be treated as an object expression, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}).
+first `{` character to be treated as an object expression, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}`).
 This way, the content won't start with `{` and eryn won't change your code.
 
 ### Code execution
