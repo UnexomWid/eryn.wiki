@@ -34,9 +34,10 @@ Normal templates contain a block of JavaScript code. This block of code code is 
 the evaluation function will treat it as a block if those parentheses are missing. This is only done if the first character of the
 template content is `{` <sup>since 0.2.8</sup>
 
-- if you want to use a block within the template content, you need to start the content with that block, and you don't want the
-first `{` character to be treated as an object expression, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}`).
-This way, the content won't start with `{` and eryn won't change your code <sup>since 0.2.8</sup>
+- if you want to declare a nested block at the beginning of the template content, you wouldn't want the first `{` character to be treated
+as an object expression. To treat it as a proper block, write dummy code before the opening bracket (e.g. `/* BLOCK */ {...}`).
+This way, the content won't start with `{` and eryn won't change your code. You only need to do this if the nested block is right at
+the beginning of the contnet (i.e. your template looks like `[| {......} ... |]`) <sup>since 0.2.8</sup>
 
 - the last two remarks apply to **ALL** template types <sup>since 0.2.8</sup>
 
