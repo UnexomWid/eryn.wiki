@@ -2,6 +2,8 @@
 
 A `shared` object is an object used to store global data that persists through all files/strings.
 
+<sup>since 0.2.8</sup> The shared value can now be of any type. It's no longer required to be an object.
+
 The shared object is passed to the `render` function as the third argument, after the `context`.
 
 The data can be accessed from the rendered file/string, as well as any components and subcomponents.
