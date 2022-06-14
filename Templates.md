@@ -215,7 +215,9 @@ The length is >= 4.
 
 ```
 
-# Inverted Conditional Template <sup>since 0.2.0</sup>
+# ~~Inverted Conditional Template~~ <sup>since 0.2.0 until 0.3.0 (exclusive)</sup>
+
+<sup>until 0.3.0</sup> This template type was removed in version `0.3.0`. The information is left here in case older versions are still used.
 
 Like a conditional template, except that it negates the expression.
 
