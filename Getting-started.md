@@ -12,8 +12,8 @@ If a prebuild is available for your platform, you're good to go. If not, see bel
 
 |                   OS                  | Arch |          Compiler          |  Node  |
 |:-------------------------------------:|:----:|:--------------------------:|:------:|
-| Windows 10.0.18362 (SDK 10.0.17763.0) | ia32 | MSVC 19.26.28806.0         | 13.0.0 |
-| Windows 10.0.18362 (SDK 10.0.17763.0) | x64  | MSVC 19.26.28806.0         | 13.0.0 |
+| Windows 10.0.18363 (SDK 10.0.19041.0) | ia32 | MSVC 19.29.30137.0         | 13.0.0 |
+| Windows 10.0.18363 (SDK 10.0.19041.0) | x64  | MSVC 19.29.30137.0         | 13.0.0 |
 | Debian 10.4 (Linux 4.19.0-9-amd64)    | ia32 | GCC 8.3.0 (Debian 8.3.0-6) | 14.0.0 |
 | Debian 10.4 (Linux 4.19.0-9-amd64)    | x64  | GCC 8.3.0 (Debian 8.3.0-6) | 14.0.0 |
 
@@ -66,7 +66,7 @@ Here's an example that shows a glimpse of what **eryn** can do.
 
 ```js
 var path = require("path");
-var eryn = require("eryn");
+var eryn = require("eryn")();
 
 // Pass the absolute path to the file. Relative paths might not be safe.
 var data = eryn.render(path.join(__dirname, "test.eryn"), {
