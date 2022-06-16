@@ -2,7 +2,7 @@
   <img src="images/logo_strict.png" alt="eryn">
 </p>
 
-# Engine Modes
+# Engine Modes <sup>since 0.3.0</sup>
 
 Eryn comes with 2 built-in bridges for communicating with Node.js:
 
