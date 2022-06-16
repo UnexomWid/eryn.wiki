@@ -77,9 +77,10 @@ Also, every reference **must** start with either `context`, `local`, or `shared`
 The following table shows multiple examples which may or may not be accepted in strict mode.
 
 | Template                               | Normal mode | Strict mode |
-|----------------------------------------|:-----------:|:-----------:|
+|----------------------------------------|-------------|-------------|
 | `[\|content\|]`                        |      ✔      |      ✔      |
 | `[\|context.name\|]`                   |      ✔      |      ✔      |
+| `[\|context.name.stuff\|]`             |      ✔      |      ❌      |
 | `[\|context.name.substring(2)\|]`      |      ✔      |      ❌      |
 | `[\|context.surname + context.name\|]` |      ✔      |      ❌      |
 | `[\|iterator\|]`                       |      ✔      |      ✔      |
