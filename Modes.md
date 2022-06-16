@@ -70,6 +70,8 @@ This isn't:
 (aka [|local["iterator"].field|])
 ```
 
+Also, every reference **must** start with either `context`, `local`, or `shared`. Loop iterators are the only exception (again, this is because they are actually prefixed by `local`).
+
 ## Example
 
 The following table shows multiple examples which may or may not be accepted in strict mode.
