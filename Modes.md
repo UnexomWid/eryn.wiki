@@ -34,16 +34,18 @@ In strict mode, the following can no longer contain any JavaScript code, and mus
 
 Direct variable reference means a maximum field depth of 1.
 
-This is ok:
+These are ok:
 
 ```js
 [|context.post|]
+[|context["post"]|]
 ```
 
-This isn't:
+These aren't:
 
 ```js
 [|context.post.title|]
+[|context["post"]["title"]|]
 ```
 
 Beware that loop iterators are actually stored in the local object (see the [local object page](https://github.com/UnexomWid/eryn/wiki/Local#loop-iterators) for more info). Therefore:
