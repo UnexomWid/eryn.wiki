@@ -23,7 +23,7 @@ In normal mode, the engine functions normally. The [templates page](https://gith
 
 ## Strict
 
-Strict mode is similar, but the engine limits the contents of the templates. Strict mode is faster because it communicates more efficiently with Node.js: instead of using the `eval` function, it uses functions from N-API. This is the reason it's much more limited. However, if speed is a concern, this mode should be used if possible.
+Strict mode is similar, but the engine limits the contents of the templates. Strict mode is faster because it communicates more efficiently with Node.js: instead of using the `eval` function, it uses functions from N-API. This is the reason why it's much more limited. However, if speed is a concern, this mode should be used if possible.
 
 In strict mode, the following can no longer contain any JavaScript code, and must instead only contain direct variable references:
 
