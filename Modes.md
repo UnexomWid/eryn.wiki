@@ -19,11 +19,11 @@ eryn.setOptions({
 
 ## Normal
 
-In normal mode, the engine functions normally. The [templates page]() reflects the behavior of the system under these circumstances. This mode is flexible due to the fact that it allows any valid JavaScript code in the templates.
+In normal mode, the engine functions normally. The [templates page](https://github.com/UnexomWid/eryn/wiki/Templates) reflects the behavior of the system under these circumstances. This mode is flexible due to the fact that it allows any valid JavaScript code in the templates.
 
 ## Strict
 
-In strict mode, the engine limits the contents of the templates. Strict mode is faster because it communicates more efficiently with Node.js: instead of using the `eval` function, it uses functions from N-API. This is the reason it's much more limited. However, if speed is a concern, this mode should be used if possible.
+Strict mode is similar, but the engine limits the contents of the templates. Strict mode is faster because it communicates more efficiently with Node.js: instead of using the `eval` function, it uses functions from N-API. This is the reason it's much more limited. However, if speed is a concern, this mode should be used if possible.
 
 In strict mode, the following can no longer contain any JavaScript code, and must instead only contain direct variable references:
 
@@ -46,7 +46,7 @@ This isn't:
 [|context.post.title|]
 ```
 
-Beware that loop iterators are actually stored in the local object (see the compiler page for more info). Therefore:
+Beware that loop iterators are actually stored in the local object (see the [local object page](https://github.com/UnexomWid/eryn/wiki/Compile) for more info). Therefore:
 
 This is ok:
 
