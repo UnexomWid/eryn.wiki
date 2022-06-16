@@ -14,6 +14,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Shared](https://github.com/UnexomWid/eryn/wiki/Shared)
 
+&nbsp;&nbsp;&nbsp;&nbsp;[Modes](https://github.com/UnexomWid/eryn/wiki/Modes)
+
 ### Functions
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Compile](https://github.com/UnexomWid/eryn/wiki/Compile)
