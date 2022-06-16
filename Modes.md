@@ -46,7 +46,7 @@ This isn't:
 [|context.post.title|]
 ```
 
-Beware that loop iterators are actually stored in the local object (see the [local object page](https://github.com/UnexomWid/eryn/wiki/Compile) for more info). Therefore:
+Beware that loop iterators are actually stored in the local object (see the [local object page](https://github.com/UnexomWid/eryn/wiki/Local#loop-iterators) for more info). Therefore:
 
 This is ok:
 
