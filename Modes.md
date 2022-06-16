@@ -13,7 +13,7 @@ To change the mode under which the engine operates, simply do this:
 
 ```js
 eryn.setOptions({
-    mode: 'strict' // default: 'normal
+    mode: 'strict' // default: 'normal'
 });
 ```
 
