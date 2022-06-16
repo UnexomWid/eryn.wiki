@@ -70,7 +70,7 @@ This isn't:
 (aka [|local["iterator"].field|])
 ```
 
-Also, every reference **must** start with either `context`, `local`, or `shared`. Loop iterators are the only exceptions are the local iterator (again, this is because they are actually prefixed by `local`), and the special template `[|content|]` used by components.
+Also, every reference **must** start with either `context`, `local`, or `shared`. The only exceptions are the local iterator (again, this is because they are actually prefixed by `local`), and the special template `[|content|]` used by components.
 
 ## Example
 
