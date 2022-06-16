@@ -55,7 +55,7 @@ This is ok:
     [|iterator|]
 [|end|]
 
-(aka [|local.iterator|])
+(aka [|local["iterator"]|])
 ```
 
 This isn't:
@@ -65,7 +65,7 @@ This isn't:
     [|iterator.field|]
 [|end|]
 
-(aka [|local.iterator.field|])
+(aka [|local["iterator"].field|])
 ```
 
 ## Example
