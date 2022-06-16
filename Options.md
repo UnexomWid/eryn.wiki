@@ -12,7 +12,7 @@ eryn.setOptions({
 });
 ```
 
-You can also pass options to eryn when importing it:
+<sup>since 0.3.0</sup> You can also pass options to eryn when importing it:
 
 ```js
 const eryn = require('eryn')({
