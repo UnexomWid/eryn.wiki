@@ -56,6 +56,8 @@ cmake-js compile
 >
 > Otherwise, use [cmake-js](https://github.com/cmake-js/cmake-js) v5.
 
+If eryn errors out during the installation, you can do `npm i eryn --ignore-scripts` and try to manually compile it by running `npm i` in the `node_modules/eryn` folder. If you don't pass that flag, the module folder may be deleted on failure and you won't be able to do the installaation manually.
+
 # Quick examples
 
 Here's an example that shows a glimpse of what **eryn** can do.
