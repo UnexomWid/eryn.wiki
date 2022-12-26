@@ -5,7 +5,7 @@ If an issue is not marked as fixed, it persists across all newer versions (start
 #### 0.3.0
 
 - [[#49](https://github.com/UnexomWid/eryn/pull/49)] Comment templates use the wrong template end marker
-    * [[4edc4a5](https://github.com/UnexomWid/eryn/pull/49/commits/5badb8f148dd3999a6cae6a1a0f86efefa4c2a1b)] Fixed in 0.3.3
+    * [[4edc4a5](https://github.com/UnexomWid/eryn/commit/5badb8f148dd3999a6cae6a1a0f86efefa4c2a1b)] Fixed in 0.3.3
 
 #### 0.2.2
 
